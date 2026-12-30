@@ -65,4 +65,11 @@ bash tests/run_all_tests.sh
 
 ## License
 
-TBD（未確定）— [`LICENSE`](LICENSE) を参照。ライセンス種別が確定するまで public 公開しないでください。
+**GNU Affero General Public License v3.0 (AGPL-3.0)** — 全文は [`LICENSE`](LICENSE) を参照。
+
+Copyright (C) 2026 y-redhat
+
+- 本リポジトリのコード・ドキュメント・図表はすべて AGPL-3.0 の下で提供されます。
+- AGPL 第 13 条により、**改変版をネットワークサービスとして提供する場合**は、その改変版の完全な対応ソースコードの提供義務が生じます。
+- 同梱しないデータ（HumanEval-JS の問題文・隠しテスト本文・モデル重み）は本ライセンスの対象外であり、それぞれの権利者・元ライセンスに従います。
+- 研究・報道・レビュー目的の引用は、出典（本リポジトリ URL）を明示のうえ行ってください。
