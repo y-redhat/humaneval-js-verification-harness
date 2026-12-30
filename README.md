@@ -1,5 +1,5 @@
 # Lightweight Verification Harness & Empirical Benchmark (HumanEval-JS)
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25786550.svg)](https://doi.org/10.5281/zenodo.25786550)
 > **Summary (EN):** A stdlib-only, model-agnostic Best-of-N + public-IO verification harness with strict hidden-test isolation, paired statistical evaluation, and a full engineering log of what worked, what failed, and what was pruned.
 
 JavaScript 関数生成タスク（MultiPL-E `humaneval-js`、`n=161` / クリーン主評価 `n=148`）を題材にした、**超軽量・モデル非依存の検証ハーネス実装**と、**「何が効き、何が効かず、何を捨てたか」の再現可能な実証レポート**です。
