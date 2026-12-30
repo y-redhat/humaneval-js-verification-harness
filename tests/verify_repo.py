@@ -46,7 +46,7 @@ def walk_files():
     for p in sorted(ROOT.rglob('*')):
         if p.is_dir():
             continue
-        if '__pycache__' in p.parts:
+        if '__pycache__' in p.parts or '.git' in p.parts:   # .git は SHA-1/SHA-256 ハッシュを含むため走査外
             continue
         if p.resolve() == SELF:      # 走査パターンを含む当スクリプト自身は除外
             continue
