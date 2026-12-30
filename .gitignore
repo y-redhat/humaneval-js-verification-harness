@@ -1,0 +1,43 @@
+# --- モデル重み・バイナリ（絶対に含めない）
+*.pt
+*.pth
+*.gguf
+*.bin
+*.safetensors
+moe_parts/
+part_*
+
+# --- 秘密情報・認証・利用台帳
+.env
+.env.*
+*.key
+*.pem
+proxy_usage_ledger.json
+tokens_corrected.json
+*_usage_ledger*.json
+
+# --- ベンチマーク本文・隠しテスト（再配布しない）
+items_*.jsonl
+tests_hidden*.jsonl
+items_hard_v1.jsonl
+tests_hidden_hard_v1.jsonl
+
+# --- 大容量合成学習データ
+data_clean1_*.jsonl
+main_lm_v2_*.jsonl
+plan_train*.jsonl
+fixr_train*.jsonl
+
+# --- 生ログ・個人環境パス
+*.log
+logs/
+
+# --- キャッシュ・生成物
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# --- テスト実行時の一時物
+tests/tree/**/out/

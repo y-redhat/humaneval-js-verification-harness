@@ -1,0 +1,264 @@
+{
+ "fp_fn_slot0": {
+  "@cf/google/gemma-4-26b-a4b-it": {
+   "cells": {
+    "pub_pass_hidden_pass": 136,
+    "pub_pass_hidden_fail": 8,
+    "pub_fail_hidden_pass": 10,
+    "pub_fail_hidden_fail": 7
+   },
+   "FP_num": 8,
+   "FP_den": 144,
+   "FP_rate": 0.0556
+  },
+  "@cf/openai/gpt-oss-20b": {
+   "cells": {
+    "pub_pass_hidden_pass": 133,
+    "pub_pass_hidden_fail": 9,
+    "pub_fail_hidden_pass": 7,
+    "pub_fail_hidden_fail": 12
+   },
+   "FP_num": 9,
+   "FP_den": 142,
+   "FP_rate": 0.0634
+  }
+ },
+ "k_curve": {
+  "@cf/google/gemma-4-26b-a4b-it": {
+   "k1": 146,
+   "k2": 145,
+   "k3": 144,
+   "k4": 146,
+   "k5": 145
+  },
+  "@cf/openai/gpt-oss-20b": {
+   "k1": 140,
+   "k2": 144,
+   "k3": 144,
+   "k4": 144,
+   "k5": 144
+  }
+ },
+ "hygiene": {
+  "n_rows": 450,
+  "cache_hits": 0,
+  "cache_miss": 450,
+  "neurons": 3565.0,
+  "finish_reason": {
+   "stop": 450
+  },
+  "chunk_fr_mismatch": 0,
+  "empty_code": 0,
+  "thought_unclosed": 0,
+  "reasoning_tokens_sum": 0,
+  "chars_per_token_mean": 2.969,
+  "neurons_slots_sum": 3565.0,
+  "run_mode_counts": {
+   "test": 18,
+   "main": 432
+  },
+  "seed_echo_true": 0,
+  "reasoning_tokens_returned": 0,
+  "raw_reasoning_nonempty": 225,
+  "ledger": {
+   "utc_day": "2026-12-29",
+   "total_neurons": 3754.85,
+   "test_neurons": 412.3,
+   "main_neurons": 3342.55,
+   "real_calls": 460,
+   "cache_hits": 27
+  },
+  "error_class_dist": {
+   "PASS": 348,
+   "AssertionFail": 92,
+   "Other": 8,
+   "TypeError": 1,
+   "ReferenceError": 1
+  }
+ },
+ "models": [
+  "@cf/google/gemma-4-26b-a4b-it",
+  "@cf/openai/gpt-oss-20b"
+ ],
+ "flags_sha256": "9fac0a196240e10d8dce7bd7756c9b241b1bb8e1e4d901869192792b16fb3445",
+ "flags_ladder": {
+  "all": 161,
+  "minus_pub_io_bug": 156,
+  "minus_ext_dep_or_spec": 151,
+  "minus_no_pub_io": 148
+ },
+ "n_rows_per_model": {
+  "@cf/google/gemma-4-26b-a4b-it": 161,
+  "@cf/openai/gpt-oss-20b": 161
+ },
+ "hypotheses_n148": {
+  "H1_@cf/google/gemma-4-26b-a4b-it_single_vs_harness": {
+   "n": 148,
+   "a_pass": 137,
+   "b_pass": 138,
+   "discordant_a_only": 0,
+   "discordant_b_only": 1,
+   "mcnemar_p_two_sided": 1.0,
+   "holm_adjusted_p": 1.0
+  },
+  "H2_@cf/openai/gpt-oss-20b_single_vs_harness": {
+   "n": 148,
+   "a_pass": 134,
+   "b_pass": 138,
+   "discordant_a_only": 0,
+   "discordant_b_only": 4,
+   "mcnemar_p_two_sided": 0.125,
+   "holm_adjusted_p": 0.5
+  },
+  "H3_@cf/google/gemma-4-26b-a4b-it_single_vs_@cf/openai/gpt-oss-20b_single": {
+   "n": 148,
+   "a_pass": 137,
+   "b_pass": 134,
+   "discordant_a_only": 7,
+   "discordant_b_only": 4,
+   "mcnemar_p_two_sided": 0.548828,
+   "holm_adjusted_p": 1.0
+  },
+  "H4_@cf/openai/gpt-oss-20b_harness_vs_@cf/google/gemma-4-26b-a4b-it_single": {
+   "n": 148,
+   "a_pass": 138,
+   "b_pass": 137,
+   "discordant_a_only": 5,
+   "discordant_b_only": 4,
+   "mcnemar_p_two_sided": 1.0,
+   "holm_adjusted_p": 1.0
+  }
+ },
+ "ladder": {
+  "n161": {
+   "n": 161,
+   "single": {
+    "@cf/google/gemma-4-26b-a4b-it": 146,
+    "@cf/openai/gpt-oss-20b": 140
+   },
+   "harness": {
+    "@cf/google/gemma-4-26b-a4b-it": 145,
+    "@cf/openai/gpt-oss-20b": 144
+   },
+   "oracle": {
+    "@cf/google/gemma-4-26b-a4b-it": 147,
+    "@cf/openai/gpt-oss-20b": 146
+   }
+  },
+  "n156": {
+   "n": 156,
+   "single": {
+    "@cf/google/gemma-4-26b-a4b-it": 141,
+    "@cf/openai/gpt-oss-20b": 136
+   },
+   "harness": {
+    "@cf/google/gemma-4-26b-a4b-it": 141,
+    "@cf/openai/gpt-oss-20b": 140
+   },
+   "oracle": {
+    "@cf/google/gemma-4-26b-a4b-it": 142,
+    "@cf/openai/gpt-oss-20b": 141
+   }
+  },
+  "n151": {
+   "n": 151,
+   "single": {
+    "@cf/google/gemma-4-26b-a4b-it": 140,
+    "@cf/openai/gpt-oss-20b": 136
+   },
+   "harness": {
+    "@cf/google/gemma-4-26b-a4b-it": 141,
+    "@cf/openai/gpt-oss-20b": 140
+   },
+   "oracle": {
+    "@cf/google/gemma-4-26b-a4b-it": 141,
+    "@cf/openai/gpt-oss-20b": 141
+   }
+  },
+  "n148": {
+   "n": 148,
+   "single": {
+    "@cf/google/gemma-4-26b-a4b-it": 137,
+    "@cf/openai/gpt-oss-20b": 134
+   },
+   "harness": {
+    "@cf/google/gemma-4-26b-a4b-it": 138,
+    "@cf/openai/gpt-oss-20b": 138
+   },
+   "oracle": {
+    "@cf/google/gemma-4-26b-a4b-it": 138,
+    "@cf/openai/gpt-oss-20b": 138
+   }
+  }
+ },
+ "salvage": {
+  "rows": 450,
+  "salvage_rows": 0,
+  "by_mode": {},
+  "first_pass": 292,
+  "saved_by_salvage": 0,
+  "truncated": 0,
+  "empty_code": 0
+ },
+ "early_stop": {
+  "pairs_public_pass": 292,
+  "pairs_harness_hidden_pass": 289,
+  "k_max_observed": 5,
+  "calls_possible_without_early_stop": 1610,
+  "calls_actually_made": 450,
+  "slot_calls_saved": 1160,
+  "saved_ratio": 0.7205,
+  "note": "公開 IO 全通過した (model,task) では残りスロットを省略"
+ },
+ "mt1024": {
+  "@cf/google/gemma-4-26b-a4b-it|3B": {
+   "n": 161,
+   "a_pass": 145,
+   "b_pass": 130,
+   "discordant_a_only": 18,
+   "discordant_b_only": 3,
+   "mcnemar_p_two_sided": 0.00149
+  },
+  "@cf/openai/gpt-oss-20b|3B": {
+   "n": 161,
+   "a_pass": 144,
+   "b_pass": 130,
+   "discordant_a_only": 17,
+   "discordant_b_only": 3,
+   "mcnemar_p_two_sided": 0.002577
+  },
+  "@cf/google/gemma-4-26b-a4b-it|1.5B": {
+   "n": 161,
+   "a_pass": 145,
+   "b_pass": 109,
+   "discordant_a_only": 38,
+   "discordant_b_only": 2,
+   "mcnemar_p_two_sided": 0.0
+  },
+  "@cf/openai/gpt-oss-20b|1.5B": {
+   "n": 161,
+   "a_pass": 144,
+   "b_pass": 109,
+   "discordant_a_only": 38,
+   "discordant_b_only": 3,
+   "mcnemar_p_two_sided": 0.0
+  },
+  "@cf/google/gemma-4-26b-a4b-it|7B": {
+   "n": 161,
+   "a_pass": 145,
+   "b_pass": 137,
+   "discordant_a_only": 13,
+   "discordant_b_only": 5,
+   "mcnemar_p_two_sided": 0.096252
+  },
+  "@cf/openai/gpt-oss-20b|7B": {
+   "n": 161,
+   "a_pass": 144,
+   "b_pass": 137,
+   "discordant_a_only": 13,
+   "discordant_b_only": 6,
+   "mcnemar_p_two_sided": 0.167068
+  }
+ },
+ "n_slot_rows": 450
+}

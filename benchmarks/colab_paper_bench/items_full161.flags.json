@@ -1,0 +1,75 @@
+{
+ "source": "items_full161.jsonl",
+ "source_sha256": "2734faf7249d377f3d3f0ffb51d4757c36ef38ed7dd587e99f0f5529d5d4c74f",
+ "n_items": 161,
+ "groups": {
+  "no_pub_io": [
+   "HumanEval_41_car_race_collision",
+   "HumanEval_83_starts_one_ends",
+   "HumanEval_160_do_algebra"
+  ],
+  "pub_io_bug": [
+   "HumanEval_47_median",
+   "HumanEval_116_sort_array",
+   "HumanEval_133_sum_squares",
+   "HumanEval_142_sum_squares",
+   "HumanEval_81_numerical_letter_grade"
+  ],
+  "ext_dep_or_spec": [
+   "HumanEval_103_rounded_avg",
+   "HumanEval_128_prod_signs",
+   "HumanEval_148_bf",
+   "HumanEval_149_sorted_list_sum",
+   "HumanEval_162_string_to_md5"
+  ]
+ },
+ "ladder": {
+  "all": 161,
+  "minus_pub_io_bug": 156,
+  "minus_ext_dep_or_spec": 151,
+  "minus_no_pub_io": 148
+ },
+ "flags": {
+  "HumanEval_41_car_race_collision": [
+   "no_pub_io"
+  ],
+  "HumanEval_83_starts_one_ends": [
+   "no_pub_io"
+  ],
+  "HumanEval_160_do_algebra": [
+   "no_pub_io"
+  ],
+  "HumanEval_47_median": [
+   "pub_io_bug"
+  ],
+  "HumanEval_116_sort_array": [
+   "pub_io_bug"
+  ],
+  "HumanEval_133_sum_squares": [
+   "pub_io_bug"
+  ],
+  "HumanEval_142_sum_squares": [
+   "pub_io_bug"
+  ],
+  "HumanEval_81_numerical_letter_grade": [
+   "pub_io_bug"
+  ],
+  "HumanEval_103_rounded_avg": [
+   "ext_dep_or_spec"
+  ],
+  "HumanEval_128_prod_signs": [
+   "ext_dep_or_spec"
+  ],
+  "HumanEval_148_bf": [
+   "ext_dep_or_spec"
+  ],
+  "HumanEval_149_sorted_list_sum": [
+   "ext_dep_or_spec"
+  ],
+  "HumanEval_162_string_to_md5": [
+   "ext_dep_or_spec"
+  ]
+ },
+ "no_pub_io_mismatch": [],
+ "note": "sidecar only; items_full161.jsonl is NOT modified (frozen, SHA-256 managed)"
+}

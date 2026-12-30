@@ -1,0 +1,269 @@
+{
+ "_meta": {
+  "source": "n=161 -> n=158 統一。no_pub_io 3 問を全 7 条件で除外。",
+  "removed_tasks": [
+   "HumanEval_160_do_algebra",
+   "HumanEval_41_car_race_collision",
+   "HumanEval_83_starts_one_ends"
+  ],
+  "artificial_cells": {
+   "mt1.5B_slot0": {
+    "artificial_FN": 1,
+    "artificial_TN": 2,
+    "FN_tasks": [
+     "HumanEval_41_car_race_collision"
+    ],
+    "TN_tasks": [
+     "HumanEval_160_do_algebra",
+     "HumanEval_83_starts_one_ends"
+    ]
+   },
+   "mt3B_slot0": {
+    "artificial_FN": 1,
+    "artificial_TN": 2,
+    "FN_tasks": [
+     "HumanEval_41_car_race_collision"
+    ],
+    "TN_tasks": [
+     "HumanEval_160_do_algebra",
+     "HumanEval_83_starts_one_ends"
+    ]
+   },
+   "mt7B_slot0": {
+    "artificial_FN": 2,
+    "artificial_TN": 1,
+    "FN_tasks": [
+     "HumanEval_41_car_race_collision",
+     "HumanEval_83_starts_one_ends"
+    ],
+    "TN_tasks": [
+     "HumanEval_160_do_algebra"
+    ]
+   },
+   "cf_gemma_slot0": {
+    "artificial_FN": 3,
+    "artificial_TN": 0,
+    "FN_tasks": [
+     "HumanEval_160_do_algebra",
+     "HumanEval_41_car_race_collision",
+     "HumanEval_83_starts_one_ends"
+    ],
+    "TN_tasks": []
+   },
+   "cf_gpt-oss_slot0": {
+    "artificial_FN": 2,
+    "artificial_TN": 1,
+    "FN_tasks": [
+     "HumanEval_160_do_algebra",
+     "HumanEval_41_car_race_collision"
+    ],
+    "TN_tasks": [
+     "HumanEval_83_starts_one_ends"
+    ]
+   },
+   "aider_slot0": {
+    "artificial_FN": 0,
+    "artificial_TN": 0,
+    "tasks": []
+   },
+   "opencode_slot0": {
+    "artificial_FN": 0,
+    "artificial_TN": 0,
+    "tasks": []
+   }
+  }
+ },
+ "n158": {
+  "mt1.5B_slot0": {
+   "TP": 81,
+   "FP": 15,
+   "FN": 5,
+   "TN": 57,
+   "N_total": 158,
+   "PPV": 0.8438,
+   "NPV": 0.9194,
+   "Sensitivity": 0.9419,
+   "Specificity": 0.7917,
+   "OR": 61.56,
+   "fisher_p_two_sided": 7.093258970255302e-23,
+   "FP_rate": 0.1562
+  },
+  "mt3B_slot0": {
+   "TP": 114,
+   "FP": 13,
+   "FN": 5,
+   "TN": 26,
+   "N_total": 158,
+   "PPV": 0.8976,
+   "NPV": 0.8387,
+   "Sensitivity": 0.958,
+   "Specificity": 0.6667,
+   "OR": 45.6,
+   "fisher_p_two_sided": 2.025062509259381e-15,
+   "FP_rate": 0.1024
+  },
+  "mt7B_slot0": {
+   "TP": 122,
+   "FP": 8,
+   "FN": 6,
+   "TN": 22,
+   "N_total": 158,
+   "PPV": 0.9385,
+   "NPV": 0.7857,
+   "Sensitivity": 0.9531,
+   "Specificity": 0.7333,
+   "OR": 55.917,
+   "fisher_p_two_sided": 3.4351771006977113e-15,
+   "FP_rate": 0.0615
+  },
+  "cf_gemma_slot0": {
+   "TP": 136,
+   "FP": 8,
+   "FN": 7,
+   "TN": 7,
+   "N_total": 158,
+   "PPV": 0.9444,
+   "NPV": 0.5,
+   "Sensitivity": 0.951,
+   "Specificity": 0.4667,
+   "OR": 17.0,
+   "fisher_p_two_sided": 3.697090076030317e-05,
+   "FP_rate": 0.0556
+  },
+  "cf_gpt-oss_slot0": {
+   "TP": 133,
+   "FP": 9,
+   "FN": 5,
+   "TN": 11,
+   "N_total": 158,
+   "PPV": 0.9366,
+   "NPV": 0.6875,
+   "Sensitivity": 0.9638,
+   "Specificity": 0.55,
+   "OR": 32.511,
+   "fisher_p_two_sided": 2.037531702600005e-08,
+   "FP_rate": 0.0634
+  },
+  "aider_slot0": {
+   "TP": 107,
+   "FP": 11,
+   "FN": 4,
+   "TN": 36,
+   "N_total": 158,
+   "PPV": 0.9068,
+   "NPV": 0.9,
+   "Sensitivity": 0.964,
+   "Specificity": 0.766,
+   "OR": 87.545,
+   "fisher_p_two_sided": 2.175170076231655e-21,
+   "FP_rate": 0.0932
+  },
+  "opencode_slot0": {
+   "TP": 0,
+   "FP": 0,
+   "FN": 1,
+   "TN": 157,
+   "N_total": 158,
+   "PPV": null,
+   "NPV": 0.9937,
+   "Sensitivity": 0.0,
+   "Specificity": 1.0,
+   "OR": null,
+   "fisher_p_two_sided": 1.0,
+   "FP_rate": null
+  }
+ },
+ "n161_old": {
+  "mt1.5B_slot0": {
+   "TP": 81,
+   "FP": 15,
+   "FN": 6,
+   "TN": 59,
+   "PPV": 0.8438,
+   "NPV": 0.9077,
+   "Sensitivity": 0.931,
+   "Specificity": 0.7973,
+   "OR": 53.1,
+   "fisher_p_two_sided": 1.062366977709844e-22,
+   "FP_rate": 0.1562
+  },
+  "mt3B_slot0": {
+   "TP": 114,
+   "FP": 13,
+   "FN": 6,
+   "TN": 28,
+   "PPV": 0.8976,
+   "NPV": 0.8235,
+   "Sensitivity": 0.95,
+   "Specificity": 0.6829,
+   "OR": 40.923,
+   "fisher_p_two_sided": 7.720998009390919e-16,
+   "FP_rate": 0.1024
+  },
+  "mt7B_slot0": {
+   "TP": 122,
+   "FP": 8,
+   "FN": 8,
+   "TN": 23,
+   "PPV": 0.9385,
+   "NPV": 0.7419,
+   "Sensitivity": 0.9385,
+   "Specificity": 0.7419,
+   "OR": 43.844,
+   "fisher_p_two_sided": 9.173508404397445e-15,
+   "FP_rate": 0.0615
+  },
+  "cf_gemma_slot0": {
+   "TP": 136,
+   "FP": 8,
+   "FN": 10,
+   "TN": 7,
+   "PPV": 0.9444,
+   "NPV": 0.4118,
+   "Sensitivity": 0.9315,
+   "Specificity": 0.4667,
+   "OR": 11.9,
+   "fisher_p_two_sided": 0.00015947873156624409,
+   "FP_rate": 0.0556
+  },
+  "cf_gpt-oss_slot0": {
+   "TP": 133,
+   "FP": 9,
+   "FN": 7,
+   "TN": 12,
+   "PPV": 0.9366,
+   "NPV": 0.6316,
+   "Sensitivity": 0.95,
+   "Specificity": 0.5714,
+   "OR": 25.333,
+   "fisher_p_two_sided": 2.3647423004096565e-08,
+   "FP_rate": 0.0634
+  },
+  "aider_slot0": {
+   "TP": 107,
+   "FP": 11,
+   "FN": 4,
+   "TN": 36,
+   "PPV": 0.9068,
+   "NPV": 0.9,
+   "Sensitivity": 0.964,
+   "Specificity": 0.766,
+   "OR": 87.545,
+   "fisher_p_two_sided": 2.175170076231655e-21,
+   "FP_rate": 0.0932
+  },
+  "opencode_slot0": {
+   "TP": 0,
+   "FP": 0,
+   "FN": 1,
+   "TN": 157,
+   "PPV": null,
+   "NPV": 0.9937,
+   "Sensitivity": 0.0,
+   "Specificity": 1.0,
+   "OR": null,
+   "fisher_p_two_sided": 1.0,
+   "FP_rate": null
+  }
+ }
+}

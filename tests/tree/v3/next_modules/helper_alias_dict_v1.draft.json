@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "dict_id": "helper_alias_dict_v1_draft",
+  "owner": "harness_design",
+  "status": "draft",
+  "source_fact_sheet": {
+    "path": "v5/main_v2_output/helper_alias/helper_alias_dict_v0.json",
+    "read_only": true,
+    "fact_sheet_sha256": null,
+    "total_symbols": 37,
+    "total_occurrences": 312
+  },
+  "leak_policy": {
+    "leak_class": "alias_dict",
+    "allow_substring_match": false,
+    "allow_eval_expectations": false,
+    "blocked_in_eval_sets": ["unknown_nokb_cases", "unknown_nokb", "unsupported"],
+    "blocked_in_profiles": ["eval_nokb_strict", "eval_nokb_cases"],
+    "enforce_exclusion_after_generic_rules": true,
+    "require_target_exists_in_allowlist": true,
+    "require_eval_hashes_check": true,
+    "eval_hashes_count": 1616,
+    "merge_ssot_holdout_at_load": true
+  },
+  "exclusions": {
+    "holdout_targets": [
+      "sha256_hex",
+      "get_query_param",
+      "buffer_to_hex"
+    ],
+    "unknown_ref3_targets": [
+      "average",
+      "sort_by_length",
+      "pick_keys"
+    ],
+    "blocked_raw_symbols": [
+      {
+        "raw_symbol": "sha256Hex",
+        "normalized_hint": "sha256_hex",
+        "reason": "holdout_overlap",
+        "source_sets": ["unknown"],
+        "note": "build_patterns.py 追加holdout sha256_hex と対応。汎用変換でも遮断。"
+      },
+      {
+        "raw_symbol": "queryParam",
+        "normalized_hint": "get_query_param",
+        "reason": "holdout_overlap",
+        "source_sets": ["unknown"],
+        "note": "get_query_param の近傍名。完全一致ブロックを抜けるため生シンボル側で遮断。"
+      },
+      {
+        "raw_symbol": "bufferToHex",
+        "normalized_hint": "buffer_to_hex",
+        "reason": "holdout_overlap",
+        "source_sets": ["unknown"],
+        "note": "build_patterns.py 追加holdout buffer_to_hex と対応。汎用変換でも遮断。"
+      },
+      {
+        "raw_symbol": "sha256",
+        "normalized_hint": "sha256_hex",
+        "reason": "holdout_overlap",
+        "source_sets": ["unknown"],
+        "note": "hold3 tid (sha256_hex) 対応。camel_to_snake 適用後も 'sha256' は holdout に完全一致しないため生側で遮断（2026-12-27 追加指示分）。"
+      },
+      {
+        "raw_symbol": "getQueryParam",
+        "normalized_hint": "get_query_param",
+        "reason": "holdout_overlap",
+        "source_sets": ["unknown"],
+        "note": "hold3 tid (get_query_param) 対応。変換後一致はするが生シンボル側でも二重遮断（2026-12-27 追加指示分）。"
+      },
+      {
+        "raw_symbol": "toHex",
+        "normalized_hint": "buffer_to_hex",
+        "reason": "holdout_overlap",
+        "source_sets": ["unknown"],
+        "note": "hold3 tid (buffer_to_hex) 対応。変換後 'to_hex' は holdout に一致しないため生側必須（2026-12-27 追加指示分）。"
+      },
+      {
+        "raw_symbol": "pickKeys",
+        "normalized_hint": "pick_keys",
+        "reason": "unknown_ref3",
+        "source_sets": ["unknown"],
+        "note": "unknown ref3 (pick_keys) と対応。"
+      },
+      {
+        "raw_symbol": "sortByLength",
+        "normalized_hint": "sort_by_length",
+        "reason": "unknown_ref3",
+        "source_sets": ["unknown"],
+        "note": "unknown ref3 (sort_by_length) と対応。"
+      },
+      {
+        "raw_symbol": "average",
+        "normalized_hint": "average",
+        "reason": "unknown_ref3",
+        "source_sets": ["unknown"],
+        "note": "unknown ref3 本名。"
+      },
+      {
+        "raw_symbol": "mean",
+        "normalized_hint": "average",
+        "reason": "ambiguous_collision",
+        "source_sets": ["unknown"],
+        "note": "ref3 の average と意味重複するため自動登録不可。"
+      }
+    ],
+    "blocked_fact_sheet_fields": ["substring_keys"]
+  },
+  "generic_rules": [
+    {
+      "id": "camel_to_snake_catalog",
+      "enabled": true,
+      "rule_type": "case_camel_to_snake",
+      "allowed_target_kinds": ["catalog_primitive"],
+      "apply_exclusion_guard": true,
+      "require_unique_match": true,
+      "min_symbol_length": 3,
+      "exclude_patterns": ["\\."],
+      "notes": "ドット付き（path.from 等）は対象外。変換後に exclusions と catalog.json 実在検査を必ず通す。"
+    },
+    {
+      "id": "case_fold_catalog",
+      "enabled": false,
+      "rule_type": "case_fold_lower",
+      "allowed_target_kinds": ["catalog_primitive"],
+      "apply_exclusion_guard": true,
+      "require_unique_match": true,
+      "min_symbol_length": 4,
+      "exclude_patterns": ["\\."],
+      "notes": "短名衝突リスクがあるため既定OFF。有効化は衝突ゼロ検証後のみ。"
+    }
+  ],
+  "canonical_mappings": [
+    {
+      "raw_symbol": "chunk_array",
+      "canonical_target": "chunk",
+      "target_kind": "catalog_primitive",
+      "mapping_origin": "deprecated_rename",
+      "evidence_source": "manual_review",
+      "verified_against_source": false,
+      "allowed_eval_scopes": ["prod_only"],
+      "notes": "build_patterns.py 旧名→正名差分より。active 化前に catalog.json 実在確認と holdout SSOT 重複判定を実施。"
+    }
+  ]
+}

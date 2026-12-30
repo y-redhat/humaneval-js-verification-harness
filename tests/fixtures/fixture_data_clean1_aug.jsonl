@@ -1,0 +1,1 @@
+{"task": "synthetic_fixture_task", "target": "// SYNTHETIC FIXTURE (not real training data)", "io": "[{\"in\":[1],\"out\":0}]", "spec": "synthetic fixture spec zz-unique-0001", "composition_expr": "synthetic_fixture_expr", "_synthetic_fixture": true}

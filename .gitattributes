@@ -1,0 +1,20 @@
+# 改行コードを固定（Windows での作成でも Linux/macOS でそのまま動くように）
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+
+# バイナリ（差分・改行変換の対象外）
+*.png binary
+*.pdf binary
+*.jpg binary
+*.gguf binary
+*.pt binary
+
+# 言語統計の対象外
+docs/** linguist-documentation
+results/** linguist-generated
+tests/fixtures/** linguist-generated

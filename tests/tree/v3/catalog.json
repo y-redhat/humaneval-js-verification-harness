@@ -1,0 +1,6725 @@
+{
+ "split_words": {
+  "id": "split_words",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "a function that split a string into words by spaces",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "array<string>",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle(\"apple grape\")"
+    ],
+    "output": "[\"apple\",\"grape\"]"
+   },
+   {
+    "input": [
+     "handle(\"grape echo\")"
+    ],
+    "output": "[\"grape\",\"echo\"]"
+   },
+   {
+    "input": [
+     "handle(\"hotel delta\")"
+    ],
+    "output": "[\"hotel\",\"delta\"]"
+   }
+  ],
+  "code": "function handle(s){ return s.split(' '); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "hex_to_base64": {
+  "id": "hex_to_base64",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "transform a hex string to base64",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper(\"A\")"
+    ],
+    "output": "\"\""
+   },
+   {
+    "input": [
+     "helper(\"370cd5\")"
+    ],
+    "output": "\"NwzV\""
+   },
+   {
+    "input": [
+     "helper(\"1e300d\")"
+    ],
+    "output": "\"HjAN\""
+   }
+  ],
+  "code": "function helper(s){ return Buffer.from(s,'hex').toString('base64'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_keys": {
+  "id": "count_keys",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to count the keys of an object",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply({\"d\":3,\"a\":0,\"e\":6,\"c\":0})"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "apply({\"e\":5})"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "apply({\"d\":8,\"e\":8,\"a\":4,\"c\":2})"
+    ],
+    "output": "4"
+   }
+  ],
+  "code": "function apply(o){ return Object.keys(o).length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "read_text_file": {
+  "id": "read_text_file",
+  "name": "readTextFile",
+  "source": "core",
+  "version": 1,
+  "description": "read the text content of a file",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "readTextFile(\"__TMP__/hello.txt\")"
+    ],
+    "output": "\"hello world\""
+   },
+   {
+    "input": [
+     "readTextFile(\"__TMP__/hello.txt\")"
+    ],
+    "output": "\"hello world\""
+   },
+   {
+    "input": [
+     "readTextFile(\"__TMP__/hello.txt\")"
+    ],
+    "output": "\"hello world\""
+   }
+  ],
+  "code": "const fsp=require('node:fs/promises'); async function readTextFile(p){ return await fsp.readFile(p,'utf8'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "starts_with": {
+  "id": "starts_with",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to check whether a string starts with a prefix",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply(\"cherry\",\"g\")"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "apply(\"foxtrot\",\"f\")"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "apply(\"echo\",\"ec\")"
+    ],
+    "output": "true"
+   }
+  ],
+  "code": "function apply(s,p){ return s.startsWith(p); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "longest_word": {
+  "id": "longest_word",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "compute the longest word in an array or empty string",
+  "input_types": [
+   "array<string>"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "array<string>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc([\"cherry\",\"apple\",\"iris\",\"foxtrot\"])"
+    ],
+    "output": "\"foxtrot\""
+   },
+   {
+    "input": [
+     "calc([])"
+    ],
+    "output": "\"\""
+   },
+   {
+    "input": [
+     "calc([\"apple\",\"hotel\"])"
+    ],
+    "output": "\"apple\""
+   }
+  ],
+  "code": "function calc(arr){ return arr.reduce((a,b)=>b.length>a.length ? b : a, ''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "omit_keys": {
+  "id": "omit_keys",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "write code to produce an object without the given keys",
+  "input_types": [
+   "object",
+   "array<string>"
+  ],
+  "output_type": "object",
+  "arguments": [],
+  "argument_types": [
+   "object",
+   "array<string>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run({\"e\":0,\"d\":1},[\"d\",\"e\"])"
+    ],
+    "output": "{}"
+   },
+   {
+    "input": [
+     "run({\"b\":9,\"c\":7},[\"b\",\"c\"])"
+    ],
+    "output": "{}"
+   },
+   {
+    "input": [
+     "run({\"b\":1,\"d\":9},[\"d\",\"b\"])"
+    ],
+    "output": "{}"
+   }
+  ],
+  "code": "function run(obj,keys){ const out={}; const ks=Object.keys(obj); for(let i=0;i<ks.length;i++){ const k=ks[i]; if(!keys.includes(k)) out[k]=obj[k]; } return out; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "max_value_key": {
+  "id": "max_value_key",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "help me return the key with the highest value in an object",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper({\"a\":1,\"e\":3,\"d\":0})"
+    ],
+    "output": "\"e\""
+   },
+   {
+    "input": [
+     "helper({\"a\":2,\"c\":2})"
+    ],
+    "output": "\"a\""
+   },
+   {
+    "input": [
+     "helper({\"a\":7,\"b\":7,\"c\":2,\"e\":8})"
+    ],
+    "output": "\"e\""
+   }
+  ],
+  "code": "function helper(o){ let bk=null,bv=-Infinity; for(const k in o){ if(o[k]>bv){ bv=o[k]; bk=k; } } return bk; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "is_absolute_path": {
+  "id": "is_absolute_path",
+  "name": "isAbsolutePath",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to determine whether a path is absolute",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "isAbsolutePath(\"../a/assets\")"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "isAbsolutePath(\"sub/docs\")"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "isAbsolutePath(\"lib/src/assets\")"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "const path=require('node:path'); function isAbsolutePath(p){ return path.isAbsolute(p); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "remove_digits": {
+  "id": "remove_digits",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "i need to strip all digits from a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc(\"\")"
+    ],
+    "output": "\"\""
+   },
+   {
+    "input": [
+     "calc(\"delta19\")"
+    ],
+    "output": "\"delta\""
+   },
+   {
+    "input": [
+     "calc(\"banana66\")"
+    ],
+    "output": "\"banana\""
+   }
+  ],
+  "code": "function calc(s){ return s.replace(/[0-9]/g,''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sha512_hex": {
+  "id": "sha512_hex",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to calculate the sha512 hex digest of a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply(\"foo\")"
+    ],
+    "output": "\"f7fbba6e0636f890e56fbbf3283e524c6fa3204ae298382d624741d0dc6638326e282c41be5e4254d8820772c5518a2c5a8c0c7f7eda19594a7eb539453e1ed7\""
+   },
+   {
+    "input": [
+     "apply(\"🎉\")"
+    ],
+    "output": "\"05e92f301977e4329f118ea5596a86b99bf16f43cc9ae0295ddd05a64cd045fc6270ee6637d9287278e6beb1decd082f68eb758e57b4ac1e5c9b43362088bb0a\""
+   },
+   {
+    "input": [
+     "apply(\"う30\")"
+    ],
+    "output": "\"3af3f62201a3f01f7b015fc7b6073e3281bf96eb48d8b39f8f5b87c45e3909f7c791138398f9a0431b046b29d4ca62fb3c30a64ce523627fe1795d70ef4088a3\""
+   }
+  ],
+  "code": "const crypto=require('node:crypto'); function apply(s){ return crypto.createHash('sha512').update(s).digest('hex'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "url_join": {
+  "id": "url_join",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "join a relative url against a base url",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f(\"https://api.site.io/index.html?q=16&x=9\",\"../c\")"
+    ],
+    "output": "\"https://api.site.io/c\""
+   },
+   {
+    "input": [
+     "f(\"https://example.com/api\",\"\")"
+    ],
+    "output": "\"https://example.com/api\""
+   },
+   {
+    "input": [
+     "f(\"https://test.org/?a=25&x=8\",\"/a\")"
+    ],
+    "output": "\"https://test.org/a\""
+   }
+  ],
+  "code": "function f(base,rel){ return new URL(rel,base).href; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_to_n": {
+  "id": "sum_to_n",
+  "name": "sumToN",
+  "source": "core",
+  "version": 1,
+  "description": "help me produce the sum of integers from 1 to n",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "sumToN(19)"
+    ],
+    "output": "190"
+   },
+   {
+    "input": [
+     "sumToN(17)"
+    ],
+    "output": "153"
+   },
+   {
+    "input": [
+     "sumToN(27)"
+    ],
+    "output": "378"
+   }
+  ],
+  "code": "function sumToN(n){ let tot=0; for(let result3=1;result3<=n;result3++){ tot+=result3; } return tot; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "product_array": {
+  "id": "product_array",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to return the product of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f([5])"
+    ],
+    "output": "5"
+   },
+   {
+    "input": [
+     "f([4,2,3,1,2,3,1])"
+    ],
+    "output": "144"
+   },
+   {
+    "input": [
+     "f([2,1,3,4,5,5,3])"
+    ],
+    "output": "1800"
+   }
+  ],
+  "code": "function f(arr){ return arr.reduce((a,b)=>a*b, 1); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "abs_diff": {
+  "id": "abs_diff",
+  "name": "process",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to produce the absolute difference of two numbers",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "process(1,7)"
+    ],
+    "output": "6"
+   },
+   {
+    "input": [
+     "process(-14,-11)"
+    ],
+    "output": "3"
+   },
+   {
+    "input": [
+     "process(-5,-15)"
+    ],
+    "output": "10"
+   }
+  ],
+  "code": "function process(a,b){ return Math.abs(a-b); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "to_lower": {
+  "id": "to_lower",
+  "name": "fn",
+  "source": "core",
+  "version": 1,
+  "description": "a function that convert a string to lowercase",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "fn(\"IRIS\")"
+    ],
+    "output": "\"iris\""
+   },
+   {
+    "input": [
+     "fn(\"CHERRY\")"
+    ],
+    "output": "\"cherry\""
+   },
+   {
+    "input": [
+     "fn(\"CHERRY\")"
+    ],
+    "output": "\"cherry\""
+   }
+  ],
+  "code": "function fn(s){ return s.toLowerCase(); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "middle_value": {
+  "id": "middle_value",
+  "name": "middleValue",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to produce the middle element of an array (lower middle for even length)",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "middleValue([2,6,-2])"
+    ],
+    "output": "6"
+   },
+   {
+    "input": [
+     "middleValue([2,-2,4])"
+    ],
+    "output": "-2"
+   },
+   {
+    "input": [
+     "middleValue([9,9,-2])"
+    ],
+    "output": "9"
+   }
+  ],
+  "code": "function middleValue(arr){ return arr[Math.floor((arr.length-1)/2)]; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "row_sums": {
+  "id": "row_sums",
+  "name": "rowSums",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to produce the sum of each row of a matrix",
+  "input_types": [
+   "mixed"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "mixed"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "rowSums([[4,4]])"
+    ],
+    "output": "[8]"
+   },
+   {
+    "input": [
+     "rowSums([[7,-7,-1,-6],[2,-6,4],[0],[6,-7]])"
+    ],
+    "output": "[-7,0,0,-1]"
+   },
+   {
+    "input": [
+     "rowSums([[6],[-6,2,5,6],[-2,-8,6]])"
+    ],
+    "output": "[6,7,-4]"
+   }
+  ],
+  "code": "function rowSums(m){ return m.map(row=>row.reduce((a,b)=>a+b, 0)); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "double_sum": {
+  "id": "double_sum",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to calculate twice the sum of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run([8,-4])"
+    ],
+    "output": "8"
+   },
+   {
+    "input": [
+     "run([-9,7,-7])"
+    ],
+    "output": "-18"
+   },
+   {
+    "input": [
+     "run([-5,-3,-4,-9,-3,-1])"
+    ],
+    "output": "-50"
+   }
+  ],
+  "code": "function run(arr){ return 2*arr.reduce((a,b)=>a+b, 0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "snake_case": {
+  "id": "snake_case",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "please transform a sentence to snake_case",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run(\"A\")"
+    ],
+    "output": "\"A\""
+   },
+   {
+    "input": [
+     "run(\"cherry apple iris echo\")"
+    ],
+    "output": "\"cherry_apple_iris_echo\""
+   },
+   {
+    "input": [
+     "run(\"foxtrot hotel jungle hotel\")"
+    ],
+    "output": "\"foxtrot_hotel_jungle_hotel\""
+   }
+  ],
+  "code": "function run(s){ return s.split(' ').join('_'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "filter_positive": {
+  "id": "filter_positive",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "help me produce only the positive numbers from an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper([4,-2,-7,-6,9,5,9])"
+    ],
+    "output": "[4,9,5,9]"
+   },
+   {
+    "input": [
+     "helper([-6,7])"
+    ],
+    "output": "[7]"
+   },
+   {
+    "input": [
+     "helper([-7,4,-8])"
+    ],
+    "output": "[4]"
+   }
+  ],
+  "code": "function helper(arr){ return arr.filter(x=>x>0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "fibonacci": {
+  "id": "fibonacci",
+  "name": "fn",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to produce the nth fibonacci number starting from 0",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "fn(12)"
+    ],
+    "output": "144"
+   },
+   {
+    "input": [
+     "fn(8)"
+    ],
+    "output": "21"
+   },
+   {
+    "input": [
+     "fn(2)"
+    ],
+    "output": "1"
+   }
+  ],
+  "code": "function fn(n){ let tot=0,b=1; for(let acc2=0;acc2<n;acc2++){ const ret=tot+b; tot=b; b=ret; } return tot; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "map_square": {
+  "id": "map_square",
+  "name": "mapSquare",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to compute an array with every number squared",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "mapSquare([-7,2,-1,-1,-8,1])"
+    ],
+    "output": "[49,4,1,1,64,1]"
+   },
+   {
+    "input": [
+     "mapSquare([4])"
+    ],
+    "output": "[16]"
+   },
+   {
+    "input": [
+     "mapSquare([1,3,9,5,-6,1])"
+    ],
+    "output": "[1,9,81,25,36,1]"
+   }
+  ],
+  "code": "function mapSquare(arr){ return arr.map(x=>x*x); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "path_parse_name": {
+  "id": "path_parse_name",
+  "name": "process",
+  "source": "core",
+  "version": 1,
+  "description": "write code to get the file name without extension",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "process(\"../b/files/docs.json\")"
+    ],
+    "output": "\"docs\""
+   },
+   {
+    "input": [
+     "process(\"sub/b/public\")"
+    ],
+    "output": "\"public\""
+   },
+   {
+    "input": [
+     "process(\"../src/public.html\")"
+    ],
+    "output": "\"public\""
+   }
+  ],
+  "code": "const path=require('node:path'); function process(p){ return path.parse(p).name; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_negatives": {
+  "id": "count_negatives",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to produce the number of negative values in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc([-6])"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "calc([-9,6,-3])"
+    ],
+    "output": "2"
+   },
+   {
+    "input": [
+     "calc([8,0,-6,7])"
+    ],
+    "output": "1"
+   }
+  ],
+  "code": "function calc(arr){ let c=0; for(const v of arr){ if(v<0) c++; } return c; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "pad_left": {
+  "id": "pad_left",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "help me pad a string with leading zeros up to width n",
+  "input_types": [
+   "string",
+   "number"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle(\"42\",5)"
+    ],
+    "output": "\"00042\""
+   },
+   {
+    "input": [
+     "handle(\"576\",4)"
+    ],
+    "output": "\"0576\""
+   },
+   {
+    "input": [
+     "handle(\"1\",5)"
+    ],
+    "output": "\"00001\""
+   }
+  ],
+  "code": "function handle(s,n){ return s.padStart(n,'0'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "merge_objects": {
+  "id": "merge_objects",
+  "name": "mergeObjects",
+  "source": "core",
+  "version": 1,
+  "description": "i need to combine two objects with the second taking priority",
+  "input_types": [
+   "object",
+   "object"
+  ],
+  "output_type": "object",
+  "arguments": [],
+  "argument_types": [
+   "object",
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "mergeObjects({\"e\":9,\"a\":0,\"d\":6},{\"b\":8,\"d\":8})"
+    ],
+    "output": "{\"e\":9,\"a\":0,\"d\":8,\"b\":8}"
+   },
+   {
+    "input": [
+     "mergeObjects({\"c\":1,\"a\":0,\"b\":2,\"d\":6},{\"e\":7,\"a\":4,\"c\":8,\"d\":9})"
+    ],
+    "output": "{\"c\":8,\"a\":4,\"b\":2,\"d\":9,\"e\":7}"
+   },
+   {
+    "input": [
+     "mergeObjects({\"d\":0,\"e\":5,\"a\":9,\"c\":8},{\"b\":9})"
+    ],
+    "output": "{\"d\":0,\"e\":5,\"a\":9,\"c\":8,\"b\":9}"
+   }
+  ],
+  "code": "function mergeObjects(a,b){ return {...a,...b}; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "length_of": {
+  "id": "length_of",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to return the length of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute([6,8,4,-5,-4])"
+    ],
+    "output": "5"
+   },
+   {
+    "input": [
+     "compute([7,-4])"
+    ],
+    "output": "2"
+   },
+   {
+    "input": [
+     "compute([])"
+    ],
+    "output": "0"
+   }
+  ],
+  "code": "function compute(arr){ return arr.length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "digit_sum": {
+  "id": "digit_sum",
+  "name": "digitSum",
+  "source": "core",
+  "version": 1,
+  "description": "please return the sum of the digits of an integer ignoring the sign",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "digitSum(1)"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "digitSum(-442)"
+    ],
+    "output": "10"
+   },
+   {
+    "input": [
+     "digitSum(-137)"
+    ],
+    "output": "11"
+   }
+  ],
+  "code": "function digitSum(n){ let nxt=0; n=Math.abs(n); while(n>0){ nxt+=n%10; n=Math.floor(n/10); } return nxt; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "merge_sorted": {
+  "id": "merge_sorted",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to combine two sorted arrays into one sorted array",
+  "input_types": [
+   "array<number>",
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc([],[4,7,7,9])"
+    ],
+    "output": "[4,7,7,9]"
+   },
+   {
+    "input": [
+     "calc([5,7,8],[0,3,7])"
+    ],
+    "output": "[0,3,5,7,7,8]"
+   },
+   {
+    "input": [
+     "calc([3,6],[1])"
+    ],
+    "output": "[1,3,6]"
+   }
+  ],
+  "code": "function calc(a,b){ const seq=[]; let tmp=0,j=0; while(tmp<a.length&&j<b.length){ if(a[tmp]<=b[j]) seq.push(a[tmp++]); else seq.push(b[j++]); } return seq.concat(a.slice(tmp)).concat(b.slice(j)); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sign_of": {
+  "id": "sign_of",
+  "name": "signOf",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to return the sign of a number as 1 or -1 or 0",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "signOf(-5)"
+    ],
+    "output": "-1"
+   },
+   {
+    "input": [
+     "signOf(-10)"
+    ],
+    "output": "-1"
+   },
+   {
+    "input": [
+     "signOf(-6)"
+    ],
+    "output": "-1"
+   }
+  ],
+  "code": "function signOf(x){ return x>0 ? 1 : x<0 ? -1 : 0; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "capitalize": {
+  "id": "capitalize",
+  "name": "solve",
+  "source": "core",
+  "version": 1,
+  "description": "please capitalize the first letter of a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "solve(\"hello\")"
+    ],
+    "output": "\"Hello\""
+   },
+   {
+    "input": [
+     "solve(\"hotel\")"
+    ],
+    "output": "\"Hotel\""
+   },
+   {
+    "input": [
+     "solve(\"jungle\")"
+    ],
+    "output": "\"Jungle\""
+   }
+  ],
+  "code": "function solve(s){ return s.charAt(0).toUpperCase()+s.slice(1); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sort_numbers": {
+  "id": "sort_numbers",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "please get the array sorted ascending",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle([])"
+    ],
+    "output": "[]"
+   },
+   {
+    "input": [
+     "handle([4,-1,-9,1,4])"
+    ],
+    "output": "[-9,-1,1,4,4]"
+   },
+   {
+    "input": [
+     "handle([-3,-9,8])"
+    ],
+    "output": "[-9,-3,8]"
+   }
+  ],
+  "code": "function handle(arr){ return arr.slice().sort((a,b)=>a-b); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "power": {
+  "id": "power",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "write code to raise a base to a non negative integer exponent",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f(2,2)"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "f(5,6)"
+    ],
+    "output": "15625"
+   },
+   {
+    "input": [
+     "f(3,0)"
+    ],
+    "output": "1"
+   }
+  ],
+  "code": "function f(a,b){ let val=1; for(let aux=0;aux<b;aux++){ val*=a; } return val; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "get_extname": {
+  "id": "get_extname",
+  "name": "solve",
+  "source": "core",
+  "version": 1,
+  "description": "help me get the file extension from a path",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "solve(\"/a/b/c.txt\")"
+    ],
+    "output": "\".txt\""
+   },
+   {
+    "input": [
+     "solve(\"sub\")"
+    ],
+    "output": "\"\""
+   },
+   {
+    "input": [
+     "solve(\"files.txt\")"
+    ],
+    "output": "\".txt\""
+   }
+  ],
+  "code": "const path=require('node:path'); function solve(p){ return path.extname(p); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "repeat_string": {
+  "id": "repeat_string",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "can you repeat a string n times",
+  "input_types": [
+   "string",
+   "number"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle(\"jungle\",0)"
+    ],
+    "output": "\"\""
+   },
+   {
+    "input": [
+     "handle(\"apple\",2)"
+    ],
+    "output": "\"appleapple\""
+   },
+   {
+    "input": [
+     "handle(\"delta\",1)"
+    ],
+    "output": "\"delta\""
+   }
+  ],
+  "code": "function handle(s,n){ return s.repeat(n); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "md5_hex": {
+  "id": "md5_hex",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "a function that compute the legacy md5 hex digest of a string for compatibility",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run(\"naïve\")"
+    ],
+    "output": "\"63899c6b555841978b89319d701f9b5a\""
+   },
+   {
+    "input": [
+     "run(\"あ\")"
+    ],
+    "output": "\"8c0c3027e3cfc3d644caab3847a505b0\""
+   },
+   {
+    "input": [
+     "run(\"hello25\")"
+    ],
+    "output": "\"cd6c9bcb01418de9642123aa605d9326\""
+   }
+  ],
+  "code": "const crypto=require('node:crypto'); function run(s){ return crypto.createHash('md5').update(s).digest('hex'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "title_case": {
+  "id": "title_case",
+  "name": "titleCase",
+  "source": "core",
+  "version": 1,
+  "description": "help me capitalize the first letter of every word of a sentence",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "titleCase(\"AbC\")"
+    ],
+    "output": "\"AbC\""
+   },
+   {
+    "input": [
+     "titleCase(\"foxtrot banana cherry banana\")"
+    ],
+    "output": "\"Foxtrot Banana Cherry Banana\""
+   },
+   {
+    "input": [
+     "titleCase(\"hotel delta delta\")"
+    ],
+    "output": "\"Hotel Delta Delta\""
+   }
+  ],
+  "code": "function titleCase(s){ return s.split(' ').map(w=>w ? w[0].toUpperCase()+w.slice(1) : w).join(' '); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_vowels": {
+  "id": "count_vowels",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "i need to tally the vowels in a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f(\"echo\")"
+    ],
+    "output": "2"
+   },
+   {
+    "input": [
+     "f(\"foxtrot grape hotel delta\")"
+    ],
+    "output": "8"
+   },
+   {
+    "input": [
+     "f(\"foxtrot jungle hotel\")"
+    ],
+    "output": "6"
+   }
+  ],
+  "code": "function f(s){ let acc2=0; for(let seq=0;seq<s.length;seq++){ if('aeiou'.includes(s[seq].toLowerCase())) acc2++; } return acc2; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "count_pos": {
+  "id": "count_pos",
+  "name": "countPos",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to count the positive numbers in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "countPos([-2,5,-3,-4,-9,-7,4])"
+    ],
+    "output": "2"
+   },
+   {
+    "input": [
+     "countPos([-2])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "countPos([5])"
+    ],
+    "output": "1"
+   }
+  ],
+  "code": "function countPos(arr){ return arr.filter(x=>x>0).length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "flatten_array": {
+  "id": "flatten_array",
+  "name": "solve",
+  "source": "core",
+  "version": 1,
+  "description": "please flatten an array of arrays by one level",
+  "input_types": [
+   "mixed"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "mixed"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "solve([[-8,3],[0],[-2,-1]])"
+    ],
+    "output": "[-8,3,0,-2,-1]"
+   },
+   {
+    "input": [
+     "solve([[]])"
+    ],
+    "output": "[]"
+   },
+   {
+    "input": [
+     "solve([[-7]])"
+    ],
+    "output": "[-7]"
+   }
+  ],
+  "code": "function solve(arr){ return arr.flat(); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "path_relative": {
+  "id": "path_relative",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "calculate a relative path between two paths",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc(\"a\",\"/a/b\")"
+    ],
+    "output": "\"../../a/b\""
+   },
+   {
+    "input": [
+     "calc(\"/tmp\",\"/a/b/c\")"
+    ],
+    "output": "\"../a/b/c\""
+   },
+   {
+    "input": [
+     "calc(\"/a\",\"/x/y/z\")"
+    ],
+    "output": "\"../x/y/z\""
+   }
+  ],
+  "code": "const path=require('node:path'); function calc(a,b){ return path.relative(a,b); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "get_hostname": {
+  "id": "get_hostname",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "a function that extract the hostname from a url",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run(\"https://api.site.io/v1\")"
+    ],
+    "output": "\"api.site.io\""
+   },
+   {
+    "input": [
+     "run(\"https://example.com/api\")"
+    ],
+    "output": "\"example.com\""
+   },
+   {
+    "input": [
+     "run(\"https://test.org/index.html?a=14\")"
+    ],
+    "output": "\"test.org\""
+   }
+  ],
+  "code": "function run(u){ return new URL(u).hostname; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "binary_search": {
+  "id": "binary_search",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "compute the index of a target in a sorted array or -1",
+  "input_types": [
+   "array<number>",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run([1,3,5,7],0)"
+    ],
+    "output": "-1"
+   },
+   {
+    "input": [
+     "run([4],2)"
+    ],
+    "output": "-1"
+   },
+   {
+    "input": [
+     "run([2,5],2)"
+    ],
+    "output": "0"
+   }
+  ],
+  "code": "function run(arr,t){ let lo=0,hi=arr.length-1; while(lo<=hi){ const mid=(lo+hi)>>1; if(arr[mid]===t) return mid; if(arr[mid]<t) lo=mid+1; else hi=mid-1; } return -1; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "longest_even": {
+  "id": "longest_even",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to return the longest word with even length or empty string",
+  "input_types": [
+   "array<string>"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "array<string>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f([\"a\"])"
+    ],
+    "output": "\"\""
+   },
+   {
+    "input": [
+     "f([\"jungle\",\"jungle\",\"grape\",\"jungle\"])"
+    ],
+    "output": "\"jungle\""
+   },
+   {
+    "input": [
+     "f([\"iris\",\"iris\",\"cherry\"])"
+    ],
+    "output": "\"cherry\""
+   }
+  ],
+  "code": "function f(arr){ return arr.filter(w=>w.length%2===0).reduce((a,b)=>b.length>a.length?b:a, ''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "intersection": {
+  "id": "intersection",
+  "name": "intersection",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to get the unique elements common to both arrays (first-array order)",
+  "input_types": [
+   "array<number>",
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "intersection([6,1,-5,4,0,9],[6,1,-3,3,-1])"
+    ],
+    "output": "[6,1]"
+   },
+   {
+    "input": [
+     "intersection([3,5,-1,8,-8,9],[3,5,-5,4,0])"
+    ],
+    "output": "[3,5]"
+   },
+   {
+    "input": [
+     "intersection([0,7,4,-6,-9,9],[0,7,7,8,-7])"
+    ],
+    "output": "[0,7]"
+   }
+  ],
+  "code": "function intersection(a,b){ const s=new Set(b); return [...new Set(a)].filter(v=>s.has(v)); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "set_size": {
+  "id": "set_size",
+  "name": "setSize",
+  "source": "core",
+  "version": 1,
+  "description": "can you tally the distinct values in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "setSize([100,200,300])"
+    ],
+    "output": "3"
+   },
+   {
+    "input": [
+     "setSize([0])"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "setSize([])"
+    ],
+    "output": "0"
+   }
+  ],
+  "code": "function setSize(arr){ return new Set(arr).size; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "has_query_param": {
+  "id": "has_query_param",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to check whether a url has a query parameter",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper(\"https://x.io?b=2\",\"c\")"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "helper(\"https://localhost:8080/items\",\"page\")"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "helper(\"https://example.com/v1/users?a=65\",\"q\")"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function helper(u,k){ return new URL(u).searchParams.has(k); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "first_n": {
+  "id": "first_n",
+  "name": "take",
+  "source": "core",
+  "version": 1,
+  "description": "please calculate the first n elements of an array",
+  "input_types": [
+   "array<number>",
+   "number"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "take([],1)"
+    ],
+    "output": "[]"
+   },
+   {
+    "input": [
+     "take([-6,-5,-2,9,-4],1)"
+    ],
+    "output": "[-6]"
+   },
+   {
+    "input": [
+     "take([2,-3,1,-6],2)"
+    ],
+    "output": "[2,-3]"
+   }
+  ],
+  "code": "function take(arr,n){ return arr.slice(0,n); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "all_even": {
+  "id": "all_even",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to determine whether all numbers in an array are even",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle([])"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "handle([-6,-3,8,-8,-3])"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "handle([-3])"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function handle(arr){ return arr.every(x=>x%2===0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "rotate_left": {
+  "id": "rotate_left",
+  "name": "solve",
+  "source": "core",
+  "version": 1,
+  "description": "write code to rotate an array left by k positions",
+  "input_types": [
+   "array<number>",
+   "number"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "solve([-4,4,-3,-9],5)"
+    ],
+    "output": "[4,-3,-9,-4]"
+   },
+   {
+    "input": [
+     "solve([-8,5,8,-3],0)"
+    ],
+    "output": "[-8,5,8,-3]"
+   },
+   {
+    "input": [
+     "solve([9,4,1,1],0)"
+    ],
+    "output": "[9,4,1,1]"
+   }
+  ],
+  "code": "function solve(arr,k){ if(arr.length===0) return []; const prev=k%arr.length; return arr.slice(prev).concat(arr.slice(0,prev)); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_evens": {
+  "id": "sum_evens",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "help me calculate the sum of the even numbers in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper([-7,8,-4,-8,-3,-4,-3])"
+    ],
+    "output": "-8"
+   },
+   {
+    "input": [
+     "helper([])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "helper([-5,9,2,4,6,5])"
+    ],
+    "output": "12"
+   }
+  ],
+  "code": "function helper(arr){ return arr.filter(x=>x%2===0).reduce((a,b)=>a+b, 0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "is_in_range": {
+  "id": "is_in_range",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "a function that test whether a number is inside a range inclusive",
+  "input_types": [
+   "number",
+   "number",
+   "number"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "number",
+   "number",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc(5,0,10)"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "calc(6,0,10)"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "calc(5,0,10)"
+    ],
+    "output": "true"
+   }
+  ],
+  "code": "function calc(x,lo,hi){ return x>=lo && x<=hi; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "reverse_words": {
+  "id": "reverse_words",
+  "name": "fn",
+  "source": "core",
+  "version": 1,
+  "description": "write code to get the words of a sentence in reverse order",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "fn(\"foxtrot grape grape banana\")"
+    ],
+    "output": "\"banana grape grape foxtrot\""
+   },
+   {
+    "input": [
+     "fn(\"cherry\")"
+    ],
+    "output": "\"cherry\""
+   },
+   {
+    "input": [
+     "fn(\"cherry banana echo jungle\")"
+    ],
+    "output": "\"jungle echo banana cherry\""
+   }
+  ],
+  "code": "function fn(s){ return s.split(' ').reverse().join(' '); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "any_negative": {
+  "id": "any_negative",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to test whether an array has any negative number",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute([1,-2])"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "compute([2,-3,-6,5,4,0,5])"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "compute([3,4,-3,3])"
+    ],
+    "output": "true"
+   }
+  ],
+  "code": "function compute(arr){ return arr.some(x=>x<0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "invert_object": {
+  "id": "invert_object",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to calculate an object with keys and values swapped",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "object",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper({\"a\":1,\"b\":2})"
+    ],
+    "output": "{\"1\":\"a\",\"2\":\"b\"}"
+   },
+   {
+    "input": [
+     "helper({\"b\":0})"
+    ],
+    "output": "{\"0\":\"b\"}"
+   },
+   {
+    "input": [
+     "helper({\"b\":8,\"c\":5,\"a\":4,\"e\":6})"
+    ],
+    "output": "{\"4\":\"a\",\"5\":\"c\",\"6\":\"e\",\"8\":\"b\"}"
+   }
+  ],
+  "code": "function helper(o){ const r2={}; for(const k in o){ r2[o[k]]=k; } return r2; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "prefix_sums": {
+  "id": "prefix_sums",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to produce the running totals of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply([-9,1,-8,0,-7])"
+    ],
+    "output": "[-9,-8,-16,-16,-23]"
+   },
+   {
+    "input": [
+     "apply([-5,-3,7,9,3])"
+    ],
+    "output": "[-5,-8,-1,8,11]"
+   },
+   {
+    "input": [
+     "apply([-7,8,8,9,-7])"
+    ],
+    "output": "[-7,1,9,18,11]"
+   }
+  ],
+  "code": "function apply(arr){ let out2=0; return arr.map(v=>out2+=v); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "file_exists": {
+  "id": "file_exists",
+  "name": "exists",
+  "source": "core",
+  "version": 1,
+  "description": "write code to check whether a file exists",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "exists(\"__TMP__/utf8.txt\")"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "exists(\"__TMP__/utf8.txt\")"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "exists(\"__TMP__/data.txt\")"
+    ],
+    "output": "true"
+   }
+  ],
+  "code": "const fsp=require('node:fs/promises'); async function exists(p){ return await fsp.access(p).then(()=>true).catch(()=>false); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "round_two": {
+  "id": "round_two",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "write code to round a number to two decimal places",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply(3.14159)"
+    ],
+    "output": "3.14"
+   },
+   {
+    "input": [
+     "apply(17.7896)"
+    ],
+    "output": "17.79"
+   },
+   {
+    "input": [
+     "apply(20.0507)"
+    ],
+    "output": "20.05"
+   }
+  ],
+  "code": "function apply(x){ return Math.round(x*100)/100; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "even_index_sum": {
+  "id": "even_index_sum",
+  "name": "fn",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to calculate the sum of the elements at even indices",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "fn([])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "fn([4])"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "fn([1,-3,3,8])"
+    ],
+    "output": "4"
+   }
+  ],
+  "code": "function fn(arr){ let item=0; for(let res2=0;res2<arr.length;res2+=2){ item+=arr[res2]; } return item; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "has_pair_sum": {
+  "id": "has_pair_sum",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "write code to determine whether two distinct elements sum to a target",
+  "input_types": [
+   "array<number>",
+   "number"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run([4,3,3,4],1)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "run([2,-9,-1,-3,-3,-4],-4)"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "run([-8],9)"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function run(arr,t){ for(let i=0;i<arr.length;i++){ for(let j=i+1;j<arr.length;j++){ if(arr[i]+arr[j]===t) return true; } } return false; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "reverse_number": {
+  "id": "reverse_number",
+  "name": "revNum",
+  "source": "core",
+  "version": 1,
+  "description": "get the number with its digits reversed",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "revNum(707)"
+    ],
+    "output": "707"
+   },
+   {
+    "input": [
+     "revNum(5516)"
+    ],
+    "output": "6155"
+   },
+   {
+    "input": [
+     "revNum(5295)"
+    ],
+    "output": "5925"
+   }
+  ],
+  "code": "function revNum(n){ return +String(n).split('').reverse().join(''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "file_size_bytes": {
+  "id": "file_size_bytes",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "get the byte size of a file",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run(\"__TMP__/hello.txt\")"
+    ],
+    "output": "11"
+   },
+   {
+    "input": [
+     "run(\"__TMP__/hello.txt\")"
+    ],
+    "output": "11"
+   },
+   {
+    "input": [
+     "run(\"__TMP__/data.txt\")"
+    ],
+    "output": "22"
+   }
+  ],
+  "code": "const fsp=require('node:fs/promises'); async function run(p){ const s=await fsp.stat(p); return s.size; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "hmac_sha256": {
+  "id": "hmac_sha256",
+  "name": "hmac",
+  "source": "core",
+  "version": 1,
+  "description": "i need to compute an hmac sha256 hex digest with a key",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "hmac(\"hello\",\"a\")"
+    ],
+    "output": "\"71073df21b4bbf7b287cfb0135537dd21953934b12ec4ee1c393e26a98cd7c8c\""
+   },
+   {
+    "input": [
+     "hmac(\"test64\",\"hello\")"
+    ],
+    "output": "\"8d504fb80ba1b49a10defca888996d8af5ef804fc881889eeae9df5ab09208f8\""
+   },
+   {
+    "input": [
+     "hmac(\"data11\",\"data\")"
+    ],
+    "output": "\"6741ed7129860f414af015d5b040f50a288d9f8daec97238347beedcace5a0f4\""
+   }
+  ],
+  "code": "const crypto=require('node:crypto'); function hmac(s,k){ return crypto.createHmac('sha256',k).update(s).digest('hex'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_occurrences": {
+  "id": "count_occurrences",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "write code to tally how many times a value appears in an array",
+  "input_types": [
+   "array<number>",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc([],-3)"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "calc([-4,-7],-1)"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "calc([-7,5,-8,-3],-1)"
+    ],
+    "output": "0"
+   }
+  ],
+  "code": "function calc(arr,v){ let c=0; for(let i=0;i<arr.length;i++){ if(arr[i]===v) c++; } return c; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "join_path": {
+  "id": "join_path",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "please join two path segments",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute(\"a\",\"b\")"
+    ],
+    "output": "\"a/b\""
+   },
+   {
+    "input": [
+     "compute(\"data\",\"./y\")"
+    ],
+    "output": "\"data/y\""
+   },
+   {
+    "input": [
+     "compute(\"data\",\"c\")"
+    ],
+    "output": "\"data/c\""
+   }
+  ],
+  "code": "const path=require('node:path'); function compute(a,b){ return path.join(a,b); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "every_other": {
+  "id": "every_other",
+  "name": "evenIndexed",
+  "source": "core",
+  "version": 1,
+  "description": "produce the elements at even indices of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "evenIndexed([-9,-6])"
+    ],
+    "output": "[-9]"
+   },
+   {
+    "input": [
+     "evenIndexed([0,-5,-2,-4,-8,0,5])"
+    ],
+    "output": "[0,-2,-8,5]"
+   },
+   {
+    "input": [
+     "evenIndexed([-3])"
+    ],
+    "output": "[-3]"
+   }
+  ],
+  "code": "function evenIndexed(arr){ const out=[]; for(let i=0;i<arr.length;i+=2){ out.push(arr[i]); } return out; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "is_palindrome": {
+  "id": "is_palindrome",
+  "name": "isPalindrome",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to check whether a string is a palindrome",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "isPalindrome(\"hello\")"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "isPalindrome(\"grapeeparg\")"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "isPalindrome(\"apple\")"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function isPalindrome(s){ return s===s.split('').reverse().join(''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "fizzbuzz_list": {
+  "id": "fizzbuzz_list",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "please return fizzbuzz values for 1 to n as strings",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "array<string>",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run(11)"
+    ],
+    "output": "[\"1\",\"2\",\"fizz\",\"4\",\"buzz\",\"fizz\",\"7\",\"8\",\"fizz\",\"buzz\",\"11\"]"
+   },
+   {
+    "input": [
+     "run(8)"
+    ],
+    "output": "[\"1\",\"2\",\"fizz\",\"4\",\"buzz\",\"fizz\",\"7\",\"8\"]"
+   },
+   {
+    "input": [
+     "run(0)"
+    ],
+    "output": "[]"
+   }
+  ],
+  "code": "function run(n){ const shifted=[]; for(let count2=1;count2<=n;count2++){ shifted.push(count2%15===0?'fizzbuzz':count2%3===0?'fizz':count2%5===0?'buzz':String(count2)); } return shifted; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "clamp": {
+  "id": "clamp",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "clamp a number into a range",
+  "input_types": [
+   "number",
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number",
+   "number",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle(1,0,10)"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "handle(9,0,10)"
+    ],
+    "output": "9"
+   },
+   {
+    "input": [
+     "handle(-20,0,10)"
+    ],
+    "output": "0"
+   }
+  ],
+  "code": "function handle(x,lo,hi){ return Math.min(Math.max(x,lo),hi); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "join_words": {
+  "id": "join_words",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to join an array of words with dashes",
+  "input_types": [
+   "array<string>"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "array<string>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper([\"a\",\"b\",\"a\"])"
+    ],
+    "output": "\"a-b-a\""
+   },
+   {
+    "input": [
+     "helper([\"echo\",\"banana\",\"foxtrot\",\"foxtrot\"])"
+    ],
+    "output": "\"echo-banana-foxtrot-foxtrot\""
+   },
+   {
+    "input": [
+     "helper([\"hotel\"])"
+    ],
+    "output": "\"hotel\""
+   }
+  ],
+  "code": "function helper(arr){ return arr.join('-'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "clone_object": {
+  "id": "clone_object",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "help me produce a shallow copy of an object",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "object",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper({\"e\":5,\"d\":5})"
+    ],
+    "output": "{\"e\":5,\"d\":5}"
+   },
+   {
+    "input": [
+     "helper({\"d\":4})"
+    ],
+    "output": "{\"d\":4}"
+   },
+   {
+    "input": [
+     "helper({\"c\":2})"
+    ],
+    "output": "{\"c\":2}"
+   }
+  ],
+  "code": "function helper(o){ return {...o}; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "second_max": {
+  "id": "second_max",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "a function that calculate the second largest distinct value in an array (-1 if there is none)",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute([0,0,0])"
+    ],
+    "output": "-1"
+   },
+   {
+    "input": [
+     "compute([-2,0,-4])"
+    ],
+    "output": "-2"
+   },
+   {
+    "input": [
+     "compute([3,1,-6])"
+    ],
+    "output": "1"
+   }
+  ],
+  "code": "function compute(arr){ const coll=[...new Set(arr)].sort((a,b)=>b-a); return coll.length>1 ? coll[1] : -1; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_abs": {
+  "id": "sum_abs",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "write code to return the sum of absolute values of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run([-2])"
+    ],
+    "output": "2"
+   },
+   {
+    "input": [
+     "run([2])"
+    ],
+    "output": "2"
+   },
+   {
+    "input": [
+     "run([])"
+    ],
+    "output": "0"
+   }
+  ],
+  "code": "function run(arr){ return arr.reduce((a,b)=>a+Math.abs(b), 0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "min_array": {
+  "id": "min_array",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to get the smallest number in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute([7,6,-5,-7,1,8])"
+    ],
+    "output": "-7"
+   },
+   {
+    "input": [
+     "compute([-6,-7,-2,3,-9,6])"
+    ],
+    "output": "-9"
+   },
+   {
+    "input": [
+     "compute([-7,-8,-7,-2])"
+    ],
+    "output": "-8"
+   }
+  ],
+  "code": "function compute(arr){ let m=arr[0]; for(let i=1;i<arr.length;i++){ if(arr[i]<m) m=arr[i]; } return m; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "all_positive": {
+  "id": "all_positive",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "can you verify whether all numbers in an array are positive",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc([])"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "calc([3,8])"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "calc([-2,-1])"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function calc(arr){ return arr.every(x=>x>0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "running_max": {
+  "id": "running_max",
+  "name": "fn",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to return the running maxima of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "fn([])"
+    ],
+    "output": "[]"
+   },
+   {
+    "input": [
+     "fn([-2])"
+    ],
+    "output": "[-2]"
+   },
+   {
+    "input": [
+     "fn([])"
+    ],
+    "output": "[]"
+   }
+  ],
+  "code": "function fn(arr){ const aux=[]; let res=-Infinity; for(let tmp=0;tmp<arr.length;tmp++){ if(arr[tmp]>res) res=arr[tmp]; aux.push(res); } return aux; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "get_dirname": {
+  "id": "get_dirname",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "please get the directory name from a path",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc(\"assets/a/b\")"
+    ],
+    "output": "\"assets/a\""
+   },
+   {
+    "input": [
+     "calc(\"sub/assets.md\")"
+    ],
+    "output": "\"sub\""
+   },
+   {
+    "input": [
+     "calc(\"lib/data/assets.js\")"
+    ],
+    "output": "\"lib/data\""
+   }
+  ],
+  "code": "const path=require('node:path'); function calc(p){ return path.dirname(p); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "is_anagram": {
+  "id": "is_anagram",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "help me verify whether two strings are anagrams",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle(\"listen\",\"silent\")"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "handle(\"apple\",\"apple\")"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "handle(\"jungle\",\"banana\")"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function handle(a,b){ const acc2=a.split('').sort().join(''); const cur=b.split('').sort().join(''); return acc2===cur; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "swap_ends": {
+  "id": "swap_ends",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to produce the array with its first and last elements swapped",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply([1])"
+    ],
+    "output": "[1]"
+   },
+   {
+    "input": [
+     "apply([2,9,-5])"
+    ],
+    "output": "[-5,9,2]"
+   },
+   {
+    "input": [
+     "apply([2,-9,6])"
+    ],
+    "output": "[6,-9,2]"
+   }
+  ],
+  "code": "function apply(arr){ if(arr.length<2) return arr.slice(); const r2=arr.slice(); const tmp=r2[0]; r2[0]=r2[r2.length-1]; r2[r2.length-1]=tmp; return r2; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_array": {
+  "id": "sum_array",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to calculate the sum of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper([6])"
+    ],
+    "output": "6"
+   },
+   {
+    "input": [
+     "helper([7,7,3,4,0,-5,1])"
+    ],
+    "output": "17"
+   },
+   {
+    "input": [
+     "helper([2,-6,-4,-8,7])"
+    ],
+    "output": "-9"
+   }
+  ],
+  "code": "function helper(arr){ return arr.reduce((a,b)=>a+b, 0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "first_even": {
+  "id": "first_even",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "write code to get the first even number in an array, or -1 if there is none",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply([-2,-4,7,3])"
+    ],
+    "output": "-2"
+   },
+   {
+    "input": [
+     "apply([-5,-5,0,4])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "apply([-6,5,-6,-3])"
+    ],
+    "output": "-6"
+   }
+  ],
+  "code": "function apply(arr){ for(const out2 of arr){ if(out2%2===0) return out2; } return -1; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "scale_array": {
+  "id": "scale_array",
+  "name": "solve",
+  "source": "core",
+  "version": 1,
+  "description": "please multiply every element of an array by k",
+  "input_types": [
+   "array<number>",
+   "number"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "solve([1,0,9,-8],3)"
+    ],
+    "output": "[3,0,27,-24]"
+   },
+   {
+    "input": [
+     "solve([-1,-2,-7,-5],3)"
+    ],
+    "output": "[-3,-6,-21,-15]"
+   },
+   {
+    "input": [
+     "solve([3,5,1,-1],2)"
+    ],
+    "output": "[6,10,2,-2]"
+   }
+  ],
+  "code": "function solve(arr,k){ return arr.map(v=>v*k); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "lcm": {
+  "id": "lcm",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "write code to return the least common multiple of two positive numbers",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute(17,11)"
+    ],
+    "output": "187"
+   },
+   {
+    "input": [
+     "compute(12,10)"
+    ],
+    "output": "60"
+   },
+   {
+    "input": [
+     "compute(10,11)"
+    ],
+    "output": "110"
+   }
+  ],
+  "code": "function compute(a,b){ const g=(x,y)=>y?g(y,x%y):x; return Math.abs(a*b)/g(a,b); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "to_string": {
+  "id": "to_string",
+  "name": "process",
+  "source": "core",
+  "version": 1,
+  "description": "i need to convert a number to a string",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "process(-1)"
+    ],
+    "output": "\"-1\""
+   },
+   {
+    "input": [
+     "process(820)"
+    ],
+    "output": "\"820\""
+   },
+   {
+    "input": [
+     "process(-27)"
+    ],
+    "output": "\"-27\""
+   }
+  ],
+  "code": "function process(n){ return String(n); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_between": {
+  "id": "count_between",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to tally how many elements lie between lo and hi inclusive",
+  "input_types": [
+   "array<number>",
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle([5],2,8)"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "handle([1,-1,-8,-4],-10,3)"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "handle([-7,5,-3,2],0,4)"
+    ],
+    "output": "1"
+   }
+  ],
+  "code": "function handle(arr,lo,hi){ return arr.filter(v=>v>=lo && v<=hi).length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_min_max": {
+  "id": "sum_min_max",
+  "name": "process",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to produce the sum of the smallest and largest values in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "process([3,1,4])"
+    ],
+    "output": "5"
+   },
+   {
+    "input": [
+     "process([0,-8,-1])"
+    ],
+    "output": "-8"
+   },
+   {
+    "input": [
+     "process([9,-2,-2])"
+    ],
+    "output": "7"
+   }
+  ],
+  "code": "function process(arr){ return Math.min(...arr)+Math.max(...arr); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "word_count": {
+  "id": "word_count",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to count the words in a space separated string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply(\"jungle apple\")"
+    ],
+    "output": "2"
+   },
+   {
+    "input": [
+     "apply(\"foxtrot echo grape jungle\")"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "apply(\"hotel iris iris\")"
+    ],
+    "output": "3"
+   }
+  ],
+  "code": "function apply(s){ return s.split(' ').length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_substring": {
+  "id": "count_substring",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "please count the non-overlapping occurrences of a substring in a string",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply(\"bab\",\"ba\")"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "apply(\"abbbbb\",\"abb\")"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "apply(\"aaaaba\",\"aaa\")"
+    ],
+    "output": "1"
+   }
+  ],
+  "code": "function apply(s,sub){ let total2=0,i=0; while((i=s.indexOf(sub,i))!==-1){ total2++; i+=sub.length; } return total2; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_upper": {
+  "id": "count_upper",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to tally the uppercase letters in a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper(\"xyz\")"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "helper(\"Gc\")"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "helper(\"DfeDb\")"
+    ],
+    "output": "2"
+   }
+  ],
+  "code": "function helper(s){ let kept=0; for(const buf of s){ if(buf>='A' && buf<='Z') kept++; } return kept; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "get_protocol": {
+  "id": "get_protocol",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to extract the protocol from a url",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute(\"https://api.site.io/api\")"
+    ],
+    "output": "\"https:\""
+   },
+   {
+    "input": [
+     "compute(\"https://api.site.io/a/b/c?a=99\")"
+    ],
+    "output": "\"https:\""
+   },
+   {
+    "input": [
+     "compute(\"https://test.org/items\")"
+    ],
+    "output": "\"https:\""
+   }
+  ],
+  "code": "function compute(u){ return new URL(u).protocol; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "get_basename": {
+  "id": "get_basename",
+  "name": "baseName",
+  "source": "core",
+  "version": 1,
+  "description": "please get the file name from a path",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "baseName(\"/\")"
+    ],
+    "output": "\"\""
+   },
+   {
+    "input": [
+     "baseName(\"/assets/public\")"
+    ],
+    "output": "\"public\""
+   },
+   {
+    "input": [
+     "baseName(\"public/b\")"
+    ],
+    "output": "\"b\""
+   }
+  ],
+  "code": "const path=require('node:path'); function baseName(p){ return path.basename(p); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "initials": {
+  "id": "initials",
+  "name": "initials",
+  "source": "core",
+  "version": 1,
+  "description": "a function that calculate the first letter of each word joined together",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "initials(\"iris cherry banana banana\")"
+    ],
+    "output": "\"icbb\""
+   },
+   {
+    "input": [
+     "initials(\"jungle jungle banana\")"
+    ],
+    "output": "\"jjb\""
+   },
+   {
+    "input": [
+     "initials(\"foxtrot jungle banana banana\")"
+    ],
+    "output": "\"fjbb\""
+   }
+  ],
+  "code": "function initials(s){ return s.split(' ').map(w=>w[0]).join(''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_values": {
+  "id": "sum_values",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "return the sum of all values in an object",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply({\"a\":1,\"b\":2,\"c\":3})"
+    ],
+    "output": "6"
+   },
+   {
+    "input": [
+     "apply({\"e\":2,\"b\":5,\"d\":6})"
+    ],
+    "output": "13"
+   },
+   {
+    "input": [
+     "apply({\"a\":3,\"d\":4})"
+    ],
+    "output": "7"
+   }
+  ],
+  "code": "function apply(o){ return Object.values(o).reduce((a,b)=>a+b, 0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "unique_array": {
+  "id": "unique_array",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to produce the array with duplicates removed",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute([])"
+    ],
+    "output": "[]"
+   },
+   {
+    "input": [
+     "compute([3,3])"
+    ],
+    "output": "[3]"
+   },
+   {
+    "input": [
+     "compute([4,1,1,5])"
+    ],
+    "output": "[4,1,5]"
+   }
+  ],
+  "code": "function compute(arr){ return [...new Set(arr)]; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "is_leap_year": {
+  "id": "is_leap_year",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "help me check whether a year is a leap year",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply(2008)"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "apply(2053)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "apply(1944)"
+    ],
+    "output": "true"
+   }
+  ],
+  "code": "function apply(y){ return y%4===0 && (y%100!==0 || y%400===0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "get_pathname": {
+  "id": "get_pathname",
+  "name": "getPathname",
+  "source": "core",
+  "version": 1,
+  "description": "help me extract the pathname from a url",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "getPathname(\"https://example.com/a/b\")"
+    ],
+    "output": "\"/a/b\""
+   },
+   {
+    "input": [
+     "getPathname(\"https://example.com/api?page=41\")"
+    ],
+    "output": "\"/api\""
+   },
+   {
+    "input": [
+     "getPathname(\"https://example.com/v1/users?name=35\")"
+    ],
+    "output": "\"/v1/users\""
+   }
+  ],
+  "code": "function getPathname(u){ return new URL(u).pathname; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "caesar_shift": {
+  "id": "caesar_shift",
+  "name": "process",
+  "source": "core",
+  "version": 1,
+  "description": "help me shift every lowercase letter forward by k positions wrapping around",
+  "input_types": [
+   "string",
+   "number"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "process(\"hotel\",17)"
+    ],
+    "output": "\"yfkvc\""
+   },
+   {
+    "input": [
+     "process(\"foxtrot\",21)"
+    ],
+    "output": "\"ajsomjo\""
+   },
+   {
+    "input": [
+     "process(\"jungle\",12)"
+    ],
+    "output": "\"vgzsxq\""
+   }
+  ],
+  "code": "function process(s,k){ return s.split('').map(c=>String.fromCharCode((c.charCodeAt(0)-97+k+26)%26+97)).join(''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "last_n": {
+  "id": "last_n",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to compute the last n elements of an array",
+  "input_types": [
+   "array<number>",
+   "number"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f([1,2,3],1)"
+    ],
+    "output": "[3]"
+   },
+   {
+    "input": [
+     "f([-2,-3,-9,-5,0,1,-5],2)"
+    ],
+    "output": "[1,-5]"
+   },
+   {
+    "input": [
+     "f([4,7,8,2],3)"
+    ],
+    "output": "[7,8,2]"
+   }
+  ],
+  "code": "function f(arr,n){ return arr.slice(Math.max(0,arr.length-n)); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "keys_of": {
+  "id": "keys_of",
+  "name": "apply",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to produce the keys of an object",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "array<string>",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "apply({\"b\":1})"
+    ],
+    "output": "[\"b\"]"
+   },
+   {
+    "input": [
+     "apply({\"d\":3,\"a\":8,\"b\":0,\"e\":2})"
+    ],
+    "output": "[\"d\",\"a\",\"b\",\"e\"]"
+   },
+   {
+    "input": [
+     "apply({\"c\":2,\"d\":9,\"e\":0})"
+    ],
+    "output": "[\"c\",\"d\",\"e\"]"
+   }
+  ],
+  "code": "function apply(o){ return Object.keys(o); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "reverse_string": {
+  "id": "reverse_string",
+  "name": "reverseString",
+  "source": "core",
+  "version": 1,
+  "description": "i need to reverse a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "reverseString(\"a b c\")"
+    ],
+    "output": "\"c b a\""
+   },
+   {
+    "input": [
+     "reverseString(\"banana\")"
+    ],
+    "output": "\"ananab\""
+   },
+   {
+    "input": [
+     "reverseString(\"echo\")"
+    ],
+    "output": "\"ohce\""
+   }
+  ],
+  "code": "function reverseString(s){ return s.split('').reverse().join(''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_doubled": {
+  "id": "sum_doubled",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to produce the sum of the doubled numbers in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc([-3,1,-6,5,-4,-8,7])"
+    ],
+    "output": "-16"
+   },
+   {
+    "input": [
+     "calc([-6,4])"
+    ],
+    "output": "-4"
+   },
+   {
+    "input": [
+     "calc([2,5,-6,-6])"
+    ],
+    "output": "-10"
+   }
+  ],
+  "code": "function calc(arr){ return arr.reduce((a,b)=>a+b*2, 0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "digit_product": {
+  "id": "digit_product",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "please calculate the product of the digits of a number",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle(1)"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "handle(472)"
+    ],
+    "output": "56"
+   },
+   {
+    "input": [
+     "handle(7191)"
+    ],
+    "output": "63"
+   }
+  ],
+  "code": "function handle(n){ let p=1; for(const d of String(n)){ p*=+d; } return p; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "buffer_concat_hex": {
+  "id": "buffer_concat_hex",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to concatenate two strings as buffers and return hex",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper(\"ab\",\"cd\")"
+    ],
+    "output": "\"61626364\""
+   },
+   {
+    "input": [
+     "helper(\"abc24\",\"い\")"
+    ],
+    "output": "\"6162633234e38184\""
+   },
+   {
+    "input": [
+     "helper(\"hello\",\"abc75\")"
+    ],
+    "output": "\"68656c6c6f6162633735\""
+   }
+  ],
+  "code": "function helper(a,b){ return Buffer.concat([Buffer.from(a),Buffer.from(b)]).toString('hex'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "filter_even": {
+  "id": "filter_even",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "please compute only the even numbers from an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle([-1,-2,-3])"
+    ],
+    "output": "[-2]"
+   },
+   {
+    "input": [
+     "handle([2])"
+    ],
+    "output": "[2]"
+   },
+   {
+    "input": [
+     "handle([-3,-5,-8])"
+    ],
+    "output": "[-8]"
+   }
+  ],
+  "code": "function handle(arr){ return arr.filter(x=>x%2===0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "url_params_count": {
+  "id": "url_params_count",
+  "name": "qCount",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to count the query parameters in a url",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "qCount(\"https://x.io\")"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "qCount(\"https://localhost:8080/items?page=88&x=7\")"
+    ],
+    "output": "2"
+   },
+   {
+    "input": [
+     "qCount(\"https://example.com/index.html\")"
+    ],
+    "output": "0"
+   }
+  ],
+  "code": "function qCount(u){ return [...new URL(u).searchParams].length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "has_key": {
+  "id": "has_key",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to check whether an object has a key",
+  "input_types": [
+   "object",
+   "string"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "object",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run({\"a\":1},\"a\")"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "run({\"b\":9,\"a\":8,\"d\":5,\"e\":8},\"z\")"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "run({\"c\":5,\"a\":1},\"z\")"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function run(o,k){ return k in o; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "is_prime": {
+  "id": "is_prime",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to test whether a number is prime",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc(10)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "calc(25)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "calc(33)"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function calc(n){ if(n<2) return false; for(let count2=2;count2*count2<=n;count2++){ if(n%count2===0) return false; } return true; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "concat_arrays": {
+  "id": "concat_arrays",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "can you concatenate two arrays",
+  "input_types": [
+   "array<number>",
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute([1],[5])"
+    ],
+    "output": "[1,5]"
+   },
+   {
+    "input": [
+     "compute([-8,-5,2,-9],[1,-4,4,3])"
+    ],
+    "output": "[-8,-5,2,-9,1,-4,4,3]"
+   },
+   {
+    "input": [
+     "compute([7,3,-5,-6,7,5,1],[])"
+    ],
+    "output": "[7,3,-5,-6,7,5,1]"
+   }
+  ],
+  "code": "function compute(a,b){ return a.concat(b); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "contains_value": {
+  "id": "contains_value",
+  "name": "containsValue",
+  "source": "core",
+  "version": 1,
+  "description": "write code to check whether an array contains a value",
+  "input_types": [
+   "array<number>",
+   "number"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "containsValue([-1,1,-8],2)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "containsValue([4],-2)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "containsValue([2,8,-9],0)"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function containsValue(arr,v){ return arr.includes(v); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "keep_digits": {
+  "id": "keep_digits",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "please keep only the digit characters of a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc(\"ZXcYc\")"
+    ],
+    "output": "\"\""
+   },
+   {
+    "input": [
+     "calc(\"b90aZc22\")"
+    ],
+    "output": "\"9022\""
+   },
+   {
+    "input": [
+     "calc(\"Zb9\")"
+    ],
+    "output": "\"9\""
+   }
+  ],
+  "code": "function calc(s){ return s.replace(/\\D/g,''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_digits": {
+  "id": "count_digits",
+  "name": "countDigits",
+  "source": "core",
+  "version": 1,
+  "description": "help me tally the digits of an integer ignoring the sign",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "countDigits(8259)"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "countDigits(1678)"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "countDigits(-7286)"
+    ],
+    "output": "4"
+   }
+  ],
+  "code": "function countDigits(n){ return String(Math.abs(n)).length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "index_of_max": {
+  "id": "index_of_max",
+  "name": "fn",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to calculate the index of the largest number",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "fn([0,0,0])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "fn([-3,5,-5,0,1])"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "fn([-5])"
+    ],
+    "output": "0"
+   }
+  ],
+  "code": "function fn(arr){ let mi=0; for(let i=1;i<arr.length;i++){ if(arr[i]>arr[mi]) mi=i; } return mi; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "trim_space": {
+  "id": "trim_space",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "i need to strip leading and trailing spaces from a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f(\"a b c\")"
+    ],
+    "output": "\"a b c\""
+   },
+   {
+    "input": [
+     "f(\" echo  \")"
+    ],
+    "output": "\"echo\""
+   },
+   {
+    "input": [
+     "f(\" jungle \")"
+    ],
+    "output": "\"jungle\""
+   }
+  ],
+  "code": "function f(s){ return s.trim(); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "reverse_array": {
+  "id": "reverse_array",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to get a reversed copy of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute([3,7,-1,-6,-5,-4,4])"
+    ],
+    "output": "[4,-4,-5,-6,-1,7,3]"
+   },
+   {
+    "input": [
+     "compute([-8,7,2])"
+    ],
+    "output": "[2,7,-8]"
+   },
+   {
+    "input": [
+     "compute([0,4,9,5])"
+    ],
+    "output": "[5,9,4,0]"
+   }
+  ],
+  "code": "function compute(arr){ return arr.slice().reverse(); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "prod_evens": {
+  "id": "prod_evens",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to calculate the product of the even numbers in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc([0,0,0])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "calc([4,-9,-1,3,-7,-3,7])"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "calc([5])"
+    ],
+    "output": "1"
+   }
+  ],
+  "code": "function calc(arr){ return arr.filter(x=>x%2===0).reduce((a,b)=>a*b, 1); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "map_double": {
+  "id": "map_double",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "help me produce an array with every number doubled",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run([5])"
+    ],
+    "output": "[10]"
+   },
+   {
+    "input": [
+     "run([0,5,-6])"
+    ],
+    "output": "[0,10,-12]"
+   },
+   {
+    "input": [
+     "run([-1,9,-6,-1,3])"
+    ],
+    "output": "[-2,18,-12,-2,6]"
+   }
+  ],
+  "code": "function run(arr){ return arr.map(x=>x*2); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "max_array": {
+  "id": "max_array",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to return the largest number in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run([0])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "run([-2,6,6,2,9])"
+    ],
+    "output": "9"
+   },
+   {
+    "input": [
+     "run([-5,-4,3,-8,5,-8])"
+    ],
+    "output": "5"
+   }
+  ],
+  "code": "function run(arr){ let shifted=arr[0]; for(let tot=1;tot<arr.length;tot++){ if(arr[tot]>shifted) shifted=arr[tot]; } return shifted; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)",
+  "also_in": "atom_v3.2"
+ },
+ "count_file_lines": {
+  "id": "count_file_lines",
+  "name": "solve",
+  "source": "core",
+  "version": 1,
+  "description": "please count the non-empty lines of a text file",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "solve(\"__TMP__/data.txt\")"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "solve(\"__TMP__/utf8.txt\")"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "solve(\"__TMP__/data.txt\")"
+    ],
+    "output": "4"
+   }
+  ],
+  "code": "const fsp=require('node:fs/promises'); async function solve(p){ const t=await fsp.readFile(p,'utf8'); return t.split('\\n').filter(x=>x.length>0).length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "count_chars": {
+  "id": "count_chars",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to tally the characters of a string ignoring spaces",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper(\"cherry grape\")"
+    ],
+    "output": "11"
+   },
+   {
+    "input": [
+     "helper(\"echo\")"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "helper(\"jungle\")"
+    ],
+    "output": "6"
+   }
+  ],
+  "code": "function helper(s){ return s.split(' ').join('').length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "url_href": {
+  "id": "url_href",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "normalize a url to its href string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f(\"https://localhost:8080/api\")"
+    ],
+    "output": "\"https://localhost:8080/api\""
+   },
+   {
+    "input": [
+     "f(\"https://test.org/index.html?a=28\")"
+    ],
+    "output": "\"https://test.org/index.html?a=28\""
+   },
+   {
+    "input": [
+     "f(\"https://localhost:8080/a/b/c\")"
+    ],
+    "output": "\"https://localhost:8080/a/b/c\""
+   }
+  ],
+  "code": "function f(u){ return new URL(u).href; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "safe_json_parse": {
+  "id": "safe_json_parse",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "help me parse json safely returning null on error",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "mixed",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run(\"[1,2,3]\")"
+    ],
+    "output": "[1,2,3]"
+   },
+   {
+    "input": [
+     "run(\"undefined\")"
+    ],
+    "output": "null"
+   },
+   {
+    "input": [
+     "run(\"{\\\"id\\\":53}\")"
+    ],
+    "output": "{\"id\":53}"
+   }
+  ],
+  "code": "function run(s){ try { return JSON.parse(s); } catch(e) { return null; } }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "to_number": {
+  "id": "to_number",
+  "name": "process",
+  "source": "core",
+  "version": 1,
+  "description": "please convert a numeric string to a number",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "process(\"42\")"
+    ],
+    "output": "42"
+   },
+   {
+    "input": [
+     "process(\"-6.39\")"
+    ],
+    "output": "-6.39"
+   },
+   {
+    "input": [
+     "process(\"-80\")"
+    ],
+    "output": "-80"
+   }
+  ],
+  "code": "function process(s){ return Number(s); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "swap_case": {
+  "id": "swap_case",
+  "name": "calc",
+  "source": "core",
+  "version": 1,
+  "description": "a function that swap the case of every letter in a string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "calc(\"grape\")"
+    ],
+    "output": "\"GRAPE\""
+   },
+   {
+    "input": [
+     "calc(\"delta\")"
+    ],
+    "output": "\"DELTA\""
+   },
+   {
+    "input": [
+     "calc(\"echo\")"
+    ],
+    "output": "\"ECHO\""
+   }
+  ],
+  "code": "function calc(s){ return s.split('').map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join(''); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "is_empty_array": {
+  "id": "is_empty_array",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "write code to check whether an array is empty",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle([0,0])"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "handle([-1,4,0,8,-1,4])"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "handle([-4,2,9])"
+    ],
+    "output": "false"
+   }
+  ],
+  "code": "function handle(arr){ return arr.length===0; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "json_get_field": {
+  "id": "json_get_field",
+  "name": "getField",
+  "source": "core",
+  "version": 1,
+  "description": "implement a function to parse a json string and get a field",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "getField(\"{\\\"b\\\":43,\\\"c\\\":33,\\\"a\\\":0}\",\"y\")"
+    ],
+    "output": "undefined"
+   },
+   {
+    "input": [
+     "getField(\"{\\\"a\\\":67,\\\"c\\\":38}\",\"missing\")"
+    ],
+    "output": "undefined"
+   },
+   {
+    "input": [
+     "getField(\"{\\\"c\\\":63,\\\"x\\\":95,\\\"a\\\":0}\",\"c\")"
+    ],
+    "output": "63"
+   }
+  ],
+  "code": "function getField(s,k){ return JSON.parse(s)[k]; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_of_squares": {
+  "id": "sum_of_squares",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "write a function to compute the sum of squares of an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper([100,200,300])"
+    ],
+    "output": "140000"
+   },
+   {
+    "input": [
+     "helper([0])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "helper([1,5,2,7,5,0,4])"
+    ],
+    "output": "120"
+   }
+  ],
+  "code": "function helper(arr){ return arr.reduce((a,b)=>a+b*b, 0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "base64_to_hex": {
+  "id": "base64_to_hex",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "can you convert a base64 string to hex",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute(\"d29ybGQ=\")"
+    ],
+    "output": "\"776f726c64\""
+   },
+   {
+    "input": [
+     "compute(\"aGVsbG8=\")"
+    ],
+    "output": "\"68656c6c6f\""
+   },
+   {
+    "input": [
+     "compute(\"ZGF0YTEyMw==\")"
+    ],
+    "output": "\"64617461313233\""
+   }
+  ],
+  "code": "function compute(s){ return Buffer.from(s,'base64').toString('hex'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "sum_sq_evens": {
+  "id": "sum_sq_evens",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "help me return the sum of squares of the even numbers in an array",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f([0,0,0])"
+    ],
+    "output": "0"
+   },
+   {
+    "input": [
+     "f([6,8,-3,-9,-4])"
+    ],
+    "output": "116"
+   },
+   {
+    "input": [
+     "f([-1,-6,2,-5,-3,-8])"
+    ],
+    "output": "104"
+   }
+  ],
+  "code": "function f(arr){ return arr.filter(x=>x%2===0).reduce((a,b)=>a+b*b, 0); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "factorial": {
+  "id": "factorial",
+  "name": "f",
+  "source": "core",
+  "version": 1,
+  "description": "write code to calculate the factorial of a number",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "f(0)"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "f(0)"
+    ],
+    "output": "1"
+   },
+   {
+    "input": [
+     "f(2)"
+    ],
+    "output": "2"
+   }
+  ],
+  "code": "function f(n){ return n<=1 ? 1 : n*f(n-1); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "to_upper": {
+  "id": "to_upper",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "create a function to transform a string to uppercase",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute(\"a\")"
+    ],
+    "output": "\"A\""
+   },
+   {
+    "input": [
+     "compute(\"cherry\")"
+    ],
+    "output": "\"CHERRY\""
+   },
+   {
+    "input": [
+     "compute(\"delta\")"
+    ],
+    "output": "\"DELTA\""
+   }
+  ],
+  "code": "function compute(s){ return s.toUpperCase(); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "zip_sum": {
+  "id": "zip_sum",
+  "name": "run",
+  "source": "core",
+  "version": 1,
+  "description": "please compute the element-wise sum of two arrays",
+  "input_types": [
+   "array<number>",
+   "array<number>"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "array<number>",
+   "array<number>"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "run([-8,7,-1],[-7,3,-8])"
+    ],
+    "output": "[-15,10,-9]"
+   },
+   {
+    "input": [
+     "run([-6],[1])"
+    ],
+    "output": "[-5]"
+   },
+   {
+    "input": [
+     "run([9,4,7,-1],[-9,6,3,0])"
+    ],
+    "output": "[0,10,10,-1]"
+   }
+  ],
+  "code": "function run(a,b){ return a.map((v,i)=>v+b[i]); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "base64_encode": {
+  "id": "base64_encode",
+  "name": "solve",
+  "source": "core",
+  "version": 1,
+  "description": "can you encode a string as base64",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "solve(\"う\")"
+    ],
+    "output": "\"44GG\""
+   },
+   {
+    "input": [
+     "solve(\"test\")"
+    ],
+    "output": "\"dGVzdA==\""
+   },
+   {
+    "input": [
+     "solve(\"world\")"
+    ],
+    "output": "\"d29ybGQ=\""
+   }
+  ],
+  "code": "function solve(s){ return Buffer.from(s).toString('base64'); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "is_multiple": {
+  "id": "is_multiple",
+  "name": "compute",
+  "source": "core",
+  "version": 1,
+  "description": "test whether a is a multiple of b",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "compute(26,3)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "compute(6,2)"
+    ],
+    "output": "true"
+   },
+   {
+    "input": [
+     "compute(6,2)"
+    ],
+    "output": "true"
+   }
+  ],
+  "code": "function compute(a,b){ return a%b===0; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "buffer_length": {
+  "id": "buffer_length",
+  "name": "process",
+  "source": "core",
+  "version": 1,
+  "description": "can you get the byte length of a utf8 string",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "string"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "process(\"😀\")"
+    ],
+    "output": "4"
+   },
+   {
+    "input": [
+     "process(\"12384\")"
+    ],
+    "output": "5"
+   },
+   {
+    "input": [
+     "process(\"data95\")"
+    ],
+    "output": "6"
+   }
+  ],
+  "code": "function process(s){ return Buffer.from(s).length; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "json_to_string": {
+  "id": "json_to_string",
+  "name": "jsonToString",
+  "source": "core",
+  "version": 1,
+  "description": "please stringify an object to json",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "jsonToString({\"value\":78,\"z\":\"yo\",\"name\":false})"
+    ],
+    "output": "\"{\\\"value\\\":78,\\\"z\\\":\\\"yo\\\",\\\"name\\\":false}\""
+   },
+   {
+    "input": [
+     "jsonToString({\"a\":38,\"name\":49,\"y\":null,\"z\":false})"
+    ],
+    "output": "\"{\\\"a\\\":38,\\\"name\\\":49,\\\"y\\\":null,\\\"z\\\":false}\""
+   },
+   {
+    "input": [
+     "jsonToString({\"x\":false,\"a\":null,\"b\":\"abc\"})"
+    ],
+    "output": "\"{\\\"x\\\":false,\\\"a\\\":null,\\\"b\\\":\\\"abc\\\"}\""
+   }
+  ],
+  "code": "function jsonToString(o){ return JSON.stringify(o); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "bool_yesno": {
+  "id": "bool_yesno",
+  "name": "helper",
+  "source": "core",
+  "version": 1,
+  "description": "help me transform a boolean to yes or no",
+  "input_types": [
+   "boolean"
+  ],
+  "output_type": "string",
+  "arguments": [],
+  "argument_types": [
+   "boolean"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "helper(true)"
+    ],
+    "output": "\"yes\""
+   },
+   {
+    "input": [
+     "helper(false)"
+    ],
+    "output": "\"no\""
+   },
+   {
+    "input": [
+     "helper(true)"
+    ],
+    "output": "\"yes\""
+   }
+  ],
+  "code": "function helper(b){ return b ? 'yes' : 'no'; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "increment_values": {
+  "id": "increment_values",
+  "name": "incrementValues",
+  "source": "core",
+  "version": 1,
+  "description": "a function that return an object with every value increased by one",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "object",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "incrementValues({})"
+    ],
+    "output": "{}"
+   },
+   {
+    "input": [
+     "incrementValues({\"a\":4,\"c\":2,\"d\":4})"
+    ],
+    "output": "{\"a\":5,\"c\":3,\"d\":5}"
+   },
+   {
+    "input": [
+     "incrementValues({\"c\":8,\"a\":0,\"d\":9})"
+    ],
+    "output": "{\"c\":9,\"a\":1,\"d\":10}"
+   }
+  ],
+  "code": "function incrementValues(o){ const r2={}; for(const k in o){ r2[k]=o[k]+1; } return r2; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "values_of": {
+  "id": "values_of",
+  "name": "valuesOf",
+  "source": "core",
+  "version": 1,
+  "description": "write code to produce the values of an object",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "array<number>",
+  "arguments": [],
+  "argument_types": [
+   "object"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "valuesOf({\"a\":1})"
+    ],
+    "output": "[1]"
+   },
+   {
+    "input": [
+     "valuesOf({\"c\":4})"
+    ],
+    "output": "[4]"
+   },
+   {
+    "input": [
+     "valuesOf({\"b\":0,\"c\":3})"
+    ],
+    "output": "[0,3]"
+   }
+  ],
+  "code": "function valuesOf(o){ return Object.values(o); }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "is_even": {
+  "id": "is_even",
+  "name": "handle",
+  "source": "core",
+  "version": 1,
+  "description": "please check whether a number is even",
+  "input_types": [
+   "number"
+  ],
+  "output_type": "boolean",
+  "arguments": [],
+  "argument_types": [
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "handle(-9)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "handle(-9)"
+    ],
+    "output": "false"
+   },
+   {
+    "input": [
+     "handle(2)"
+    ],
+    "output": "true"
+   }
+  ],
+  "code": "function handle(n){ return n%2===0; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "max_of_two": {
+  "id": "max_of_two",
+  "name": "fn",
+  "source": "core",
+  "version": 1,
+  "description": "produce the larger of two numbers",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [
+   {
+    "input": [
+     "fn(3,-6)"
+    ],
+    "output": "3"
+   },
+   {
+    "input": [
+     "fn(8,-12)"
+    ],
+    "output": "8"
+   },
+   {
+    "input": [
+     "fn(16,18)"
+    ],
+    "output": "18"
+   }
+  ],
+  "code": "function fn(a,b){ return a>b ? a : b; }",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "observed without arg-log (async/require)"
+ },
+ "slice_range": {
+  "id": "slice_range",
+  "name": "slice_range",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Extract subarray from index start to end.",
+  "input_types": [
+   "array<mixed>",
+   "number",
+   "number"
+  ],
+  "output_type": "array<mixed>",
+  "arguments": [
+   "arr",
+   "start",
+   "end"
+  ],
+  "argument_types": [
+   "array<mixed>",
+   "number",
+   "number"
+  ],
+  "kind": "ternary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "slice_range:      (arr, start, end) =>",
+  "preconditions": [
+   "argument must be an array (observed array<mixed>)",
+   "argument must be a finite number",
+   "argument must be a finite number"
+  ],
+  "postconditions": [
+   "returns array<mixed>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "loop_iterate": {
+  "id": "loop_iterate",
+  "name": "loop_iterate",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Iterate n times with index and collect fn(i).",
+  "input_types": [
+   "unknown"
+  ],
+  "output_type": "unknown",
+  "arguments": [
+   "n",
+   "fn"
+  ],
+  "argument_types": [
+   "unknown"
+  ],
+  "kind": "higher_order",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "loop_iterate:     (n, fn) =>",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "verified by atoms.js --test"
+ },
+ "collect": {
+  "id": "collect",
+  "name": "collect",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Materialize iterable into an array.",
+  "input_types": [
+   "array<mixed>"
+  ],
+  "output_type": "array<mixed>",
+  "arguments": [
+   "arr"
+  ],
+  "argument_types": [
+   "array<mixed>"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "collect:          (arr) =>",
+  "preconditions": [
+   "argument must be an array (observed array<mixed>)"
+  ],
+  "postconditions": [
+   "returns array<mixed>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "range": {
+  "id": "range",
+  "name": "range",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Enumerate numbers start..end (exclusive) by step.",
+  "input_types": [
+   "number",
+   "number",
+   "number"
+  ],
+  "output_type": "array<number>",
+  "arguments": [
+   "start",
+   "end",
+   "step"
+  ],
+  "argument_types": [
+   "number",
+   "number",
+   "number"
+  ],
+  "kind": "ternary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "range:            (start, end, step) =>",
+  "preconditions": [
+   "argument must be a finite number",
+   "argument must be a finite number",
+   "argument must be a finite number"
+  ],
+  "postconditions": [
+   "returns array<number>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "range_inclusive": {
+  "id": "range_inclusive",
+  "name": "range_inclusive",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Enumerate numbers start..end inclusive by step.",
+  "input_types": [
+   "number",
+   "number",
+   "number"
+  ],
+  "output_type": "array<number>",
+  "arguments": [
+   "start",
+   "end",
+   "step"
+  ],
+  "argument_types": [
+   "number",
+   "number",
+   "number"
+  ],
+  "kind": "ternary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "range_inclusive:  (start, end, step) =>",
+  "preconditions": [
+   "argument must be a finite number",
+   "argument must be a finite number",
+   "argument must be a finite number"
+  ],
+  "postconditions": [
+   "returns array<number>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "split_by": {
+  "id": "split_by",
+  "name": "split_by",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Split string on a separator.",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "array<string>",
+  "arguments": [
+   "s",
+   "sep"
+  ],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "split_by:         (s, sep) =>",
+  "preconditions": [
+   "argument must be a string",
+   "argument must be a string"
+  ],
+  "postconditions": [
+   "returns array<string>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "split_by_comma": {
+  "id": "split_by_comma",
+  "name": "split_by_comma",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Split a CSV line on commas.",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "array<string>",
+  "arguments": [
+   "s"
+  ],
+  "argument_types": [
+   "string"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "split_by_comma:   (s) =>",
+  "preconditions": [
+   "argument must be a string"
+  ],
+  "postconditions": [
+   "returns array<string>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "join_with_space": {
+  "id": "join_with_space",
+  "name": "join_with_space",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Join strings with a single space.",
+  "input_types": [
+   "array<string>"
+  ],
+  "output_type": "string",
+  "arguments": [
+   "arr"
+  ],
+  "argument_types": [
+   "array<string>"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "join_with_space:  (arr) =>",
+  "preconditions": [
+   "argument must be an array (observed array<string>)"
+  ],
+  "postconditions": [
+   "returns string"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "join_with": {
+  "id": "join_with",
+  "name": "join_with",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Join strings with an explicit separator.",
+  "input_types": [
+   "array<string>",
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [
+   "arr",
+   "sep"
+  ],
+  "argument_types": [
+   "array<string>",
+   "string"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "join_with:        (arr, sep) =>",
+  "preconditions": [
+   "argument must be an array (observed array<string>)",
+   "argument must be a string"
+  ],
+  "postconditions": [
+   "returns string"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "trim": {
+  "id": "trim",
+  "name": "trim",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Remove leading and trailing whitespace.",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [
+   "s"
+  ],
+  "argument_types": [
+   "string"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "trim:             (s) =>",
+  "preconditions": [
+   "argument must be a string"
+  ],
+  "postconditions": [
+   "returns string"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "lowercase_all": {
+  "id": "lowercase_all",
+  "name": "lowercase_all",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Lowercase every character.",
+  "input_types": [
+   "string"
+  ],
+  "output_type": "string",
+  "arguments": [
+   "s"
+  ],
+  "argument_types": [
+   "string"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "lowercase_all:    (s) =>",
+  "preconditions": [
+   "argument must be a string"
+  ],
+  "postconditions": [
+   "returns string"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "divide": {
+  "id": "divide",
+  "name": "divide",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Divide a by b.",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [
+   "a",
+   "b"
+  ],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "divide:           (a, b) =>",
+  "preconditions": [
+   "argument must be a finite number",
+   "argument must be a finite number",
+   "b != 0"
+  ],
+  "postconditions": [
+   "returns number"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "modulo": {
+  "id": "modulo",
+  "name": "modulo",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Remainder of a divided by b.",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [
+   "a",
+   "b"
+  ],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "modulo:           (a, b) =>",
+  "preconditions": [
+   "argument must be a finite number",
+   "argument must be a finite number"
+  ],
+  "postconditions": [
+   "returns number"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "integer_divide": {
+  "id": "integer_divide",
+  "name": "integer_divide",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Floor division.",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [
+   "a",
+   "b"
+  ],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "integer_divide:   (a, b) =>",
+  "preconditions": [
+   "argument must be a finite number",
+   "argument must be a finite number",
+   "b != 0"
+  ],
+  "postconditions": [
+   "returns number"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "average": {
+  "id": "average",
+  "name": "average",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Arithmetic mean of an array.",
+  "input_types": [
+   "array<number>"
+  ],
+  "output_type": "number",
+  "arguments": [
+   "arr"
+  ],
+  "argument_types": [
+   "array<number>"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "average:          (arr) =>",
+  "preconditions": [
+   "argument must be an array (observed array<number>)"
+  ],
+  "postconditions": [
+   "returns number"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "compare": {
+  "id": "compare",
+  "name": "compare",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Three-way compare (-1/0/1).",
+  "input_types": [
+   "mixed",
+   "mixed"
+  ],
+  "output_type": "number",
+  "arguments": [
+   "a",
+   "b"
+  ],
+  "argument_types": [
+   "mixed",
+   "mixed"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "compare:          (a, b) =>",
+  "preconditions": [],
+  "postconditions": [
+   "returns number"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "compare_by_length": {
+  "id": "compare_by_length",
+  "name": "compare_by_length",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Compare strings by length.",
+  "input_types": [
+   "string",
+   "string"
+  ],
+  "output_type": "number",
+  "arguments": [
+   "a",
+   "b"
+  ],
+  "argument_types": [
+   "string",
+   "string"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "",
+  "preconditions": [
+   "argument must be a string",
+   "argument must be a string"
+  ],
+  "postconditions": [
+   "returns number"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "compare_numeric": {
+  "id": "compare_numeric",
+  "name": "compare_numeric",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Numeric three-way compare.",
+  "input_types": [
+   "number",
+   "number"
+  ],
+  "output_type": "number",
+  "arguments": [
+   "a",
+   "b"
+  ],
+  "argument_types": [
+   "number",
+   "number"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "compare_numeric:  (a, b) =>",
+  "preconditions": [
+   "argument must be a finite number",
+   "argument must be a finite number"
+  ],
+  "postconditions": [
+   "returns number"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "sort_with_comparator": {
+  "id": "sort_with_comparator",
+  "name": "sort_with_comparator",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Sort a copy of an array with a comparator.",
+  "input_types": [
+   "unknown"
+  ],
+  "output_type": "unknown",
+  "arguments": [
+   "arr",
+   "cmp"
+  ],
+  "argument_types": [
+   "unknown"
+  ],
+  "kind": "higher_order",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "sort_with_comparator: (arr, cmp) =>",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "verified by atoms.js --test"
+ },
+ "sort_by_length": {
+  "id": "sort_by_length",
+  "name": "sort_by_length",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Sort strings by their length.",
+  "input_types": [
+   "array<string>"
+  ],
+  "output_type": "array<string>",
+  "arguments": [
+   "arr"
+  ],
+  "argument_types": [
+   "array<string>"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "sort_by_length:   (arr) =>",
+  "preconditions": [
+   "argument must be an array (observed array<string>)"
+  ],
+  "postconditions": [
+   "returns array<string>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "object_keys": {
+  "id": "object_keys",
+  "name": "object_keys",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "List object keys.",
+  "input_types": [
+   "object"
+  ],
+  "output_type": "array<string>",
+  "arguments": [
+   "o"
+  ],
+  "argument_types": [
+   "object"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "object_keys:      (o) =>",
+  "preconditions": [],
+  "postconditions": [
+   "returns array<string>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "filter_by_key": {
+  "id": "filter_by_key",
+  "name": "filter_by_key",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Pick only the given keys from an object.",
+  "input_types": [
+   "object",
+   "array<string>"
+  ],
+  "output_type": "object",
+  "arguments": [
+   "o",
+   "keys"
+  ],
+  "argument_types": [
+   "object",
+   "array<string>"
+  ],
+  "kind": "binary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "filter_by_key:    (o, keys) =>",
+  "preconditions": [
+   "argument must be an array (observed array<string>)"
+  ],
+  "postconditions": [
+   "returns object"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "map_each": {
+  "id": "map_each",
+  "name": "map_each",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Map with an arbitrary function.",
+  "input_types": [
+   "unknown"
+  ],
+  "output_type": "unknown",
+  "arguments": [
+   "arr",
+   "fn"
+  ],
+  "argument_types": [
+   "unknown"
+  ],
+  "kind": "higher_order",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "map_each:         (arr, fn) =>",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "verified by atoms.js --test"
+ },
+ "filter_each": {
+  "id": "filter_each",
+  "name": "filter_each",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Filter with an arbitrary predicate.",
+  "input_types": [
+   "unknown"
+  ],
+  "output_type": "unknown",
+  "arguments": [
+   "arr",
+   "fn"
+  ],
+  "argument_types": [
+   "unknown"
+  ],
+  "kind": "higher_order",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "filter_each:      (arr, fn) =>",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "verified by atoms.js --test"
+ },
+ "reduce_each": {
+  "id": "reduce_each",
+  "name": "reduce_each",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Reduce with an arbitrary reducer.",
+  "input_types": [
+   "unknown"
+  ],
+  "output_type": "unknown",
+  "arguments": [
+   "arr",
+   "fn",
+   "init"
+  ],
+  "argument_types": [
+   "unknown"
+  ],
+  "kind": "higher_order",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "reduce_each:      (arr, fn, init) =>",
+  "preconditions": [],
+  "postconditions": [],
+  "note": "verified by atoms.js --test"
+ },
+ "zip_index": {
+  "id": "zip_index",
+  "name": "zip_index",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Pair every element with its index.",
+  "input_types": [
+   "array<mixed>"
+  ],
+  "output_type": "array<array>",
+  "arguments": [
+   "arr"
+  ],
+  "argument_types": [
+   "array<mixed>"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "zip_index:        (arr) =>",
+  "preconditions": [
+   "argument must be an array (observed array<mixed>)"
+  ],
+  "postconditions": [
+   "returns array<array>"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "first_of": {
+  "id": "first_of",
+  "name": "first_of",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "First element of an array.",
+  "input_types": [
+   "array<mixed>"
+  ],
+  "output_type": "mixed",
+  "arguments": [
+   "arr"
+  ],
+  "argument_types": [
+   "array<mixed>"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "first_of:         (arr) =>",
+  "preconditions": [
+   "argument must be an array (observed array<mixed>)"
+  ],
+  "postconditions": [
+   "returns mixed"
+  ],
+  "note": "verified by atoms.js --test"
+ },
+ "last_of": {
+  "id": "last_of",
+  "name": "last_of",
+  "source": "atom_v3.2",
+  "version": 1,
+  "description": "Last element of an array.",
+  "input_types": [
+   "array<mixed>"
+  ],
+  "output_type": "mixed",
+  "arguments": [
+   "arr"
+  ],
+  "argument_types": [
+   "array<mixed>"
+  ],
+  "kind": "unary",
+  "deterministic": true,
+  "composable": true,
+  "test_cases": [],
+  "code": "last_of:          (arr) =>",
+  "preconditions": [
+   "argument must be an array (observed array<mixed>)"
+  ],
+  "postconditions": [
+   "returns mixed"
+  ],
+  "note": "verified by atoms.js --test"
+ }
+}

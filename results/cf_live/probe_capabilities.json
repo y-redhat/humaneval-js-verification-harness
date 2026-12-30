@@ -1,0 +1,29 @@
+{
+ "models_visible": [
+  "@cf/google/gemma-4-26b-a4b-it",
+  "@cf/openai/gpt-oss-20b"
+ ],
+ "per_model": {
+  "@cf/google/gemma-4-26b-a4b-it": {
+   "max_tokens_param": "max_completion_tokens",
+   "logprobs": true,
+   "thinking": {
+    "name": "chat_template_kwargs",
+    "out_tokens": 34,
+    "baseline_out_tokens": 292
+   },
+   "notes": []
+  },
+  "@cf/openai/gpt-oss-20b": {
+   "max_tokens_param": "max_completion_tokens",
+   "logprobs": true,
+   "thinking": {
+    "name": "reasoning_effort_low",
+    "out_tokens": 55,
+    "baseline_out_tokens": 253
+   },
+   "notes": []
+  }
+ },
+ "notes": []
+}
