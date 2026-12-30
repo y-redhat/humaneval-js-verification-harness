@@ -35,7 +35,6 @@ JavaScript 関数生成タスク（MultiPL-E `humaneval-js`、`n=161` / クリ�
 
 - HumanEval-JS の問題本文・公開/隠しテスト本文（`items_full161.jsonl`, `tests_hidden*.jsonl`）は再配布しません。本リポジトリには SHA-256 とタスクフラグ定義（`flags.json`）のみを含めます。
 - 学習済みモデル重み（`*.pt`, `*.gguf`）および大容量合成学習データは含めません。
-- API キー・Account ID・利用台帳などの認証情報は含めません。
 
 ## ドキュメント案内
 
